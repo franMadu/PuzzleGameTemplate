@@ -1,0 +1,55 @@
+{
+  "tool": "built-in image_gen",
+  "reference": "Assets/Art/Ayame/GeneralFace.png",
+  "shared_prompt": "Edit target: Ayame GeneralFace.png, existing original adult character for a visual novel. Modify ONLY her facial expression (eyes, brows, lips, slight cheeks and small expression marks). Preserve the exact wide landscape 1024×574 composition, including the large empty field to the left, subject aligned on the right, tilted head angle, crop through the neck at the bottom, line weights, original anime rendering, tan complexion, dark charcoal hair and fringe, and dark navy-gray eyes. Keep hair contours and lighting pixel-close to the original. Output one image with a genuinely transparent background (empty areas alpha 0); keep the subject in the same location and size, no zoom/recentering. No typography, no new objects. Expression:",
+  "expressions": [
+    {
+      "id": "felicidad",
+      "expression_prompt": "natural bright happiness, warm open smile showing just a little upper teeth, eyes bright and still open, gently smiling eyelids, relaxed brows. Remove the source sweat bead.",
+      "output": "Assets/Art/Ayame/GeneralFaceExpressions/Ayame_felicidad.png"
+    },
+    {
+      "id": "preocupacion",
+      "expression_prompt": "sincere concern, brows drawing together and up at the center, alert eyes looking at the same point, lips slightly parted with subtle tension, no smile and no tears. Remove the source sweat bead.",
+      "output": "Assets/Art/Ayame/GeneralFaceExpressions/Ayame_preocupacion.png"
+    },
+    {
+      "id": "sorpresa_agradable",
+      "expression_prompt": "delight at unexpected good news: widened clear eyes with matching catchlights, raised brows, small open mouth with both corners raised. Positive, with no fear. Remove the source sweat bead.",
+      "output": "Assets/Art/Ayame/GeneralFaceExpressions/Ayame_sorpresa_agradable.png"
+    },
+    {
+      "id": "tristeza",
+      "expression_prompt": "quiet sadness, inner brows rise and pinch, lowered soft gaze, lips closed with subtly lowered corners, small wet lower eyelid, understated, no smile. Remove the source sweat bead.",
+      "output": "Assets/Art/Ayame/GeneralFaceExpressions/Ayame_tristeza.png"
+    },
+    {
+      "id": "mirada_de_amor",
+      "expression_prompt": "she has just recognized the person she loves most in the world: affectionate soft open eyes, warm focused gaze, delicate closed-mouth smile, faint blush and relaxed raised inner brows. Quiet, tender and deeply happy; no tears. Remove the source sweat bead.",
+      "output": "Assets/Art/Ayame/GeneralFaceExpressions/Ayame_mirada_de_amor.png"
+    },
+    {
+      "id": "felicidad_extrema",
+      "expression_prompt": "unmistakably ecstatic joy: natural broad open laugh, upper teeth visible, cheeks lifted, happy eyes squeezed to curved crescents, raised relaxed brows. Keep the head pose and face proportions. Remove the source sweat bead.",
+      "output": "Assets/Art/Ayame/GeneralFaceExpressions/Ayame_felicidad_extrema.png"
+    },
+    {
+      "id": "placer",
+      "expression_prompt": "positive sensory enjoyment, as when savoring her favorite dessert: serene eyes gently closed, soft relaxed brows, tiny satisfied smile, calm cheek lift, no sweat. Wholesome nonsexual contentment.",
+      "output": "Assets/Art/Ayame/GeneralFaceExpressions/Ayame_placer.png"
+    },
+    {
+      "id": "agotamiento_feliz",
+      "expression_prompt": "happy after a tiring accomplishment: heavy but distinctly smiling half-lidded eyes, slightly raised relaxed eyebrows, small open upward smile as she catches her breath and one small sweat bead at the original cheek. Show fatigue and pleasure together, no distress.",
+      "output": "Assets/Art/Ayame/GeneralFaceExpressions/Ayame_agotamiento_feliz.png"
+    }
+  ],
+  "validation": {
+    "dimensions": [
+      1675,
+      939
+    ],
+    "format": "RGBA PNG",
+    "unity": "Sprite (Single), Full Rect, alpha transparency, no mipmaps or compression"
+  }
+}

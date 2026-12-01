@@ -82,6 +82,32 @@ MonoBehaviour:
   - starCost: 2
     id: 365ecd6be5b54cf8bd838506d34e107f
     image: {fileID: 2800000, guid: 365ecd6be5b54cf8bd838506d34e107f, type: 3}
+  ayameAppearances:
+  - id: ayame.base
+    title: "Ayame \xB7 Base"
+    starCost: 0
+    portrait: {fileID: -1067827879, guid: 7d67e7b55078411b8a0d9d9d05b512aa, type: 3}
+    interaction: {fileID: 11400000, guid: bce02b4979e95484da4c5a70323341c9, type: 2}
+  - id: ayame.swimsuit
+    title: "Ayame \xB7 Ba\xF1ador"
+    starCost: 3
+    portrait: {fileID: -1067827879, guid: 9d5b1df97dac4db78c5bf25073ba9445, type: 3}
+    interaction: {fileID: 11400000, guid: 9fa6afd1b27853f43a31d861fea8228d, type: 2}
+  - id: ayame.swimsuit-torn
+    title: "Ayame \xB7 Ba\xF1ador roto"
+    starCost: 5
+    portrait: {fileID: -1067827879, guid: a19839a9537f4883b09af969d2f47abb, type: 3}
+    interaction: {fileID: 11400000, guid: 668451b6d09332145bfa117578f6f0c0, type: 2}
+  - id: ayame.towel
+    title: "Ayame \xB7 Toalla"
+    starCost: 3
+    portrait: {fileID: -1067827879, guid: ee0c881265034e93b1b0683a6b790269, type: 3}
+    interaction: {fileID: 11400000, guid: e8aed4981366f274aaeac24203c992b7, type: 2}
+  - id: ayame.maid
+    title: "Ayame \xB7 Maid"
+    starCost: 5
+    portrait: {fileID: 21300000, guid: 7b9905f193ae7d44c923eee8adf1fbfb, type: 3}
+    interaction: {fileID: 11400000, guid: 796540780c336474aa839612ba065b31, type: 2}
   endingText: "Continuar\xE1."
   story: {fileID: 11400000, guid: 0fe7b6d02491400f9a2d7c07c4ff8111, type: 2}
   chapters:
@@ -92,6 +118,7 @@ MonoBehaviour:
     image: {fileID: 2800000, guid: 9daa00f5e01af944ab3aa31deb69d950, type: 3}
     normalImage: {fileID: 2800000, guid: 6bfc22529dc51a64ea5c66d7a41e294b, type: 3}
     hardImage: {fileID: 2800000, guid: 9031becfff8a40e4fbe1f7c1c60bcda0, type: 3}
+    bonusImage: {fileID: 2800000, guid: 918a231cb61543f498b77beee20a76ae, type: 3}
     difficulty: 0
     music: {fileID: 0}
     introduction: {fileID: 0}
@@ -103,6 +130,55 @@ MonoBehaviour:
     image: {fileID: 2800000, guid: cccd5bed6bed6684181ba71fa67b87a6, type: 3}
     normalImage: {fileID: 2800000, guid: 3c0a6ea86cad5ab4b964a80f019e5507, type: 3}
     hardImage: {fileID: 2800000, guid: e59ceb2ea454a0d448b1765aeda8f290, type: 3}
+    bonusImage: {fileID: 2800000, guid: 626148458151a3d43bf45c92f6a527c3, type: 3}
+    difficulty: 0
+    music: {fileID: 0}
+    introduction: {fileID: 0}
+    conclusion: {fileID: 0}
+  - id: chapter-1-6
+    starCost: 0
+    title: 1-6
+    story: 
+    image: {fileID: 2800000, guid: aff81e2d4f5c1cd429628f46cc995cec, type: 3}
+    normalImage: {fileID: 2800000, guid: f1b99334e78d1244c9d6f50243e65d85, type: 3}
+    hardImage: {fileID: 2800000, guid: e1c3ec2ed627bcb4c8f31871f8326b45, type: 3}
+    bonusImage: {fileID: 2800000, guid: 1793e9b11ed3c7b4b8e4b45a549dd362, type: 3}
+    difficulty: 0
+    music: {fileID: 0}
+    introduction: {fileID: 0}
+    conclusion: {fileID: 0}
+  - id: chapter-2-1
+    starCost: 0
+    title: 2-1
+    story: 
+    image: {fileID: 2800000, guid: 542db9674d17b714586ff8000ae7828c, type: 3}
+    normalImage: {fileID: 2800000, guid: 5b7edfc92628c3e4f90cd11c58b2afd6, type: 3}
+    hardImage: {fileID: 2800000, guid: 01ddb0e6c0249df41a28af4a91719cb7, type: 3}
+    bonusImage: {fileID: 2800000, guid: 27abea8f53eaca140ae56b23e07f96ce, type: 3}
+    difficulty: 0
+    music: {fileID: 0}
+    introduction: {fileID: 0}
+    conclusion: {fileID: 0}
+  - id: chapter-2-2
+    starCost: 0
+    title: 2-2
+    story: 
+    image: {fileID: 2800000, guid: 49f9b7e882ff29643afe1276eb9542a8, type: 3}
+    normalImage: {fileID: 2800000, guid: ba1b68ab352aacd49a12cb137aa151ca, type: 3}
+    hardImage: {fileID: 2800000, guid: f9fada4cf31d8174abc5eb82891ca06f, type: 3}
+    bonusImage: {fileID: 2800000, guid: b7386cde283580a41a3241269deb0a63, type: 3}
+    difficulty: 0
+    music: {fileID: 0}
+    introduction: {fileID: 0}
+    conclusion: {fileID: 0}
+  - id: chapter-2-5
+    starCost: 0
+    title: 2-5
+    story: 
+    image: {fileID: 2800000, guid: 7a5bbddccd6f32041b1925d26397552a, type: 3}
+    normalImage: {fileID: 2800000, guid: d51adb7646d3a484ab9ac6308c25baf9, type: 3}
+    hardImage: {fileID: 2800000, guid: 22c3c5ed9ef622f48bf050a8a0a3acba, type: 3}
+    bonusImage: {fileID: 2800000, guid: 1a12edc13c54ce146b8b3e953dfb5948, type: 3}
     difficulty: 0
     music: {fileID: 0}
     introduction: {fileID: 0}

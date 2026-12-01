@@ -1,0 +1,8 @@
+{
+    "tool":  "built-in image_gen",
+    "prompt":  "Edit target: the attached local Riri_default character sprite. Prepare a production-ready visual novel sprite. Preserve the exact character identity, facial expression, orange ponytail hairstyle, green eyes, white dress design, body proportions, pose, camera framing, and existing thigh-level bottom crop. Keep the same single character and composition. Correct lighting to soft even neutral daylight: remove the warm orange/red light cast from skin and white clothing, preserve naturally orange hair and natural skin tones, retain clean anime cel shading and line art. Clean the cutout: remove stray detached pixels, red/orange fringe outside the hair and body, white edge specks, and halos. Repair only small inconsistent contour or line artifacts as needed, without redesigning the character or changing the garment. Output genuinely transparent RGBA background, no shadow on background, no scenery, no text, no checkerboard. Match original 887 x 1774 canvas and placement as closely as possible.",
+    "reference":  "Docs/AssetGeneration/Backups/Riri_default_original_20261128/Riri_default.png",
+    "output":  "Assets/Art/Riri/Riri_default.png",
+    "transparent_background":  true,
+    "validation":  "887 x 1774 RGBA, visually checked over light and dark backgrounds. Imported as a single full-rect Sprite with alpha, mipmaps off and texture compression off."
+}

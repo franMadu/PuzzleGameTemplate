@@ -6,6 +6,25 @@ public static class WallpaperProgress
     private static string Key(PuzzleCatalog catalog, GalleryWallpaper wallpaper) =>
         catalog.ProgressId + ".Wallpaper.Unlocked." + wallpaper.Id;
 
+    public static bool HasSave(PuzzleCatalog catalog)
+    {
+        for (int i = 0; i < catalog.WallpaperCount; i++)
+        {
+            var wallpaper = catalog.WallpaperAt(i);
+            if (wallpaper != null && PlayerPrefs.HasKey(Key(catalog, wallpaper))) return true;
+        }
+        return false;
+    }
+
+    public static void ClearSave(PuzzleCatalog catalog)
+    {
+        for (int i = 0; i < catalog.WallpaperCount; i++)
+        {
+            var wallpaper = catalog.WallpaperAt(i);
+            if (wallpaper != null) PlayerPrefs.DeleteKey(Key(catalog, wallpaper));
+        }
+    }
+
     public static bool IsUnlocked(PuzzleCatalog catalog, int index)
     {
         var wallpaper = catalog.WallpaperAt(index);

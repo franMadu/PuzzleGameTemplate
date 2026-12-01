@@ -23,6 +23,7 @@ public class GalleryWallpaper
 [Serializable]
 public class PuzzleChapter
 {
+    public const int GalleryVariantCount = 4;
     [Tooltip("ID permanente y único para los puzles de la tienda. No cambiar después de publicar.")]
     public string id;
     [Min(0), InspectorName("Precio en estrellas")]
@@ -38,7 +39,11 @@ public class PuzzleChapter
     [Tooltip("Imagen de la dificultad difícil.")]
     [InspectorName("Imagen · Difícil (5×5)")]
     public Texture2D hardImage;
+    [InspectorName("Imagen · Bonus")]
+    [Tooltip("Recompensa de galería al completar las tres dificultades de este puzzle.")]
+    public Texture2D bonusImage;
     public Texture2D ImageForDifficulty(int value) => value == 1 ? normalImage : value == 2 ? hardImage : image;
+    public Texture2D ImageForGallery(int value) => value == 3 ? bonusImage : ImageForDifficulty(value);
     [Tooltip("Dificultad de este puzzle en el modo historia. Al repetirlo, el jugador puede elegir otra.")]
     public PuzzleDifficulty difficulty;
     public int StoryDifficulty => Mathf.Clamp((int)difficulty, 0, 2);
@@ -59,6 +64,7 @@ public class PuzzleCatalog : ScriptableObject
     [Tooltip("Catálogo de fondos. Se muestran el fondo inicial, los ganados en Story y los comprados en la tienda.")]
     [SerializeField, InspectorName("Fondos de pantalla")]
     private GalleryWallpaper[] wallpapers;
+    [SerializeField, InspectorName("Apariencias de Ayame")] private AyameAppearance[] ayameAppearances;
     [SerializeField, TextArea(2, 4)] private string endingText = "Has completado el viaje.";
     [SerializeField] private StorySequence story;
     [SerializeField] private PuzzleChapter[] chapters;
@@ -67,6 +73,8 @@ public class PuzzleCatalog : ScriptableObject
     public Texture2D MenuBackground => menuBackground;
     public int WallpaperCount => wallpapers?.Length ?? 0;
     public GalleryWallpaper WallpaperAt(int index) => index >= 0 && index < WallpaperCount ? wallpapers[index] : null;
+    public int AyameAppearanceCount => ayameAppearances?.Length ?? 0;
+    public AyameAppearance AyameAppearanceAt(int index) => index >= 0 && index < AyameAppearanceCount ? ayameAppearances[index] : null;
     public string EndingText => endingText;
     public StorySequence Story => story;
     public int Count => chapters?.Length ?? 0;
@@ -94,6 +102,15 @@ public class PuzzleCatalog : ScriptableObject
             for (int j = 0; j < WallpaperCount; j++)
                 if (i != j && WallpaperAt(j)?.Id == item.Id)
                 { error = "ID de fondo de tienda repetido: " + item.Id; return false; }
+        }
+        for (int i = 0; i < AyameAppearanceCount; i++)
+        {
+            var item = AyameAppearanceAt(i);
+            if (item == null || !item.IsValid || item.starCost < 0)
+            { error = "La apariencia de Ayame " + (i + 1) + " necesita ID, sprite y perfil de interacción válidos."; return false; }
+            for (int j = 0; j < i; j++)
+                if (AyameAppearanceAt(j)?.id == item.id)
+                { error = "ID de apariencia de Ayame repetido: " + item.id; return false; }
         }
         error = null;
         return true;

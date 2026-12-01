@@ -4,6 +4,20 @@ using UnityEngine;
 public static class StoryProgress
 {
     private static string Key(PuzzleCatalog catalog, string field) => catalog.ProgressId + ".Story." + field;
+    private static readonly string[] SaveFields = { "Step", "Completed", "FurthestStep", "Furthest" };
+
+    public static bool HasSave(PuzzleCatalog catalog)
+    {
+        foreach (string field in SaveFields)
+            if (PlayerPrefs.HasKey(Key(catalog, field))) return true;
+        return false;
+    }
+
+    public static void ClearSave(PuzzleCatalog catalog)
+    {
+        foreach (string field in SaveFields) PlayerPrefs.DeleteKey(Key(catalog, field));
+    }
+
     public static bool Completed(PuzzleCatalog catalog) => PlayerPrefs.GetInt(Key(catalog, "Completed"), 0) != 0;
     public static int CurrentIndex(PuzzleCatalog catalog)
     {
@@ -52,7 +66,6 @@ public static class StoryProgress
 
     public static void Begin(PuzzleCatalog catalog)
     {
-        if (Completed(catalog)) Restart(catalog);
         PuzzleSession.StoryMode = true;
         PuzzleSession.EndReplay();
         PuzzleSession.Difficulty = catalog[PreviewPuzzle(catalog)].StoryDifficulty;

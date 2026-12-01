@@ -14,6 +14,9 @@ public static class StarEconomy
     }
 
     private static string Key(string game) => game + ".StarEconomy.v1";
+    public static bool HasSave(PuzzleCatalog catalog) => PlayerPrefs.HasKey(Key(catalog.ProgressId));
+    public static void ClearSave(PuzzleCatalog catalog) => PlayerPrefs.DeleteKey(Key(catalog.ProgressId));
+
     private static Account Read(string game)
     {
         var account = JsonUtility.FromJson<Account>(PlayerPrefs.GetString(Key(game), "{}")) ?? new Account();
@@ -118,4 +121,21 @@ public static class StarEconomy
         Save(catalog.ProgressId, account);
         return true;
     }
+
+    public static bool OwnsAyameAppearance(PuzzleCatalog catalog, int index)
+    {
+        var item = catalog.AyameAppearanceAt(index);
+        return item != null && item.IsValid && (item.starCost == 0 ||
+            Read(catalog.ProgressId).purchases.Contains("ayame:" + item.id));
+    }
+
+    public static bool TryBuyAyameAppearance(PuzzleCatalog catalog, int index)
+    {
+        var item = catalog.AyameAppearanceAt(index);
+        if (item == null || !item.IsValid || item.starCost <= 0) return false;
+        for (int i = 0; i < catalog.AyameAppearanceCount; i++)
+            if (i != index && catalog.AyameAppearanceAt(i)?.id == item.id) return false;
+        return Buy(catalog, "ayame:" + item.id, item.starCost);
+    }
+
 }

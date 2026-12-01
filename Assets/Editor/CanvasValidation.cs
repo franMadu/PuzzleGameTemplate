@@ -264,19 +264,21 @@ public static class CanvasValidation
             gallery.Build(catalog, 0, _ => { }, _ => { }, () => { });
             int completed = 0;
             for (int chapter = 0; chapter < catalog.Count; chapter++)
-                for (int difficulty = 0; difficulty < 3; difficulty++)
-                    if (catalog[chapter].ImageForDifficulty(difficulty) != null) completed++;
-            int firstPage = Enumerable.Range(0, 6).Count(slot => gallery.transform.Find("Image " + slot).gameObject.activeSelf);
-            Require(firstPage == Mathf.Min(6, completed), "Gallery first page");
+                for (int variant = 0; variant < PuzzleChapter.GalleryVariantCount; variant++)
+                    if (catalog[chapter].ImageForGallery(variant) != null) completed++;
+            int firstPage = Enumerable.Range(0, PuzzleGallery.PageSize).Count(slot => gallery.transform.Find("Image " + slot).gameObject.activeSelf);
+            Require(firstPage == Mathf.Min(PuzzleGallery.PageSize, completed), "Gallery first page");
             gallery.Build(catalog, int.MaxValue, _ => { }, _ => { }, () => { });
-            int lastPage = Enumerable.Range(0, 6).Count(slot => gallery.transform.Find("Image " + slot).gameObject.activeSelf);
-            Require(lastPage == (completed == 0 ? 0 : (completed - 1) % 6 + 1), "Gallery last page");
+            int lastPage = Enumerable.Range(0, PuzzleGallery.PageSize).Count(slot => gallery.transform.Find("Image " + slot).gameObject.activeSelf);
+            Require(lastPage == (completed == 0 ? 0 : (completed - 1) % PuzzleGallery.PageSize + 1), "Gallery last page");
             PlayerPrefs.SetInt(legacyKey, 0);
             Require(GamePreferences.MenuBackgroundIndex(catalog) == -1 && GamePreferences.MenuBackground(catalog) == catalog.MenuBackground, "Old puzzle backgrounds are ignored");
             gallery.Build(catalog, 0, _ => { }, _ => { }, () => { }, GalleryCategory.Wallpapers);
-            Require(Enumerable.Range(0,6).All(slot => gallery.transform.Find("Image " + slot).gameObject.activeSelf), "Wallpaper first page");
+            Require(Enumerable.Range(0, PuzzleGallery.PageSize).Count(slot => gallery.transform.Find("Image " + slot).gameObject.activeSelf)
+                == Mathf.Min(PuzzleGallery.PageSize, wallpapers.Length), "Wallpaper first page");
             gallery.Build(catalog, int.MaxValue, _ => { }, _ => { }, () => { }, GalleryCategory.Wallpapers);
-            Require(Enumerable.Range(0,6).Count(slot => gallery.transform.Find("Image " + slot).gameObject.activeSelf) == 1, "Wallpaper last page");
+            Require(Enumerable.Range(0, PuzzleGallery.PageSize).Count(slot => gallery.transform.Find("Image " + slot).gameObject.activeSelf)
+                == (wallpapers.Length - 1) % PuzzleGallery.PageSize + 1, "Wallpaper last page");
             int index = 1;
             GamePreferences.SetMenuBackground(catalog, index);
             Require(PlayerPrefs.GetString(backgroundKey, "") == wallpapers[index].Id, "Saved stable wallpaper identifier");

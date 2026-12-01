@@ -48,7 +48,7 @@ public class PuzzleLibrary
             {
                 var sections = catalog.Story.Chapters[visible[row]].subchapters;
                 return sections.Length == 0 ? catalog.MenuBackground : Preview(sections[0]);
-            });
+            }, null, row => PostcardProgress.Chapter(catalog, catalog.Story.Chapters[visible[row]]));
         Pages(content, page, visible.Count, Chapters);
         MenuControls.Bind(content, "Back", () => close());
     }
@@ -75,7 +75,8 @@ public class PuzzleLibrary
         {
             int puzzle = catalog.Story.PuzzleIn(visible[row]);
             return puzzle < 0 ? 0 : PuzzleProgress.BestStars(puzzle, catalog[puzzle].StoryDifficulty, catalog.ProgressId);
-        }, row => Preview(visible[row]), row => catalog.Story.PuzzleIn(visible[row]) >= 0 ? 1 : 2);
+        }, row => Preview(visible[row]), row => catalog.Story.PuzzleIn(visible[row]) >= 0 ? 1 : 2,
+            row => PostcardProgress.Section(catalog, visible[row]));
         Pages(content, page, visible.Count, next => Subchapters(chapter, next));
         MenuControls.Bind(content, "Back", () => Chapters());
     }
@@ -99,7 +100,7 @@ public class PuzzleLibrary
 
     private static void Rows(RectTransform content, int page, int count, Func<int, string> title, Action<int> open,
         Func<int, bool> unlocked, Func<int, int> state, Func<int, string> subtitle, Func<int, int> score, Func<int, Texture2D> artwork,
-        Func<int, int> subtitleKind = null)
+        Func<int, int> subtitleKind = null, Func<int, PostcardMark> progress = null)
     {
         for (int slot = 0; slot < PageSize; slot++)
         {
@@ -111,6 +112,7 @@ public class PuzzleLibrary
             bool available = unlocked(row);
             MenuControls.Bind(content, path, () => { if (available) open(row); }).interactable = available;
             var card = content.Find(path);
+            PostcardCompletionGraphic.Set(card, available && progress != null ? progress(row) : PostcardMark.None);
             if (card.Find("State") != null)
             {
                 CanvasText.Set(MenuControls.Get<Text>(card, "State"), available ? state(row) : 2);
@@ -133,6 +135,7 @@ public class PuzzleLibrary
             int choice = i;
             var tab = MenuControls.Bind(content, "Difficulty " + i, () => PuzzleDetails(chapter, page, section, choice));
             tab.GetComponent<Image>().color = i == difficulty ? PuzzleUI.Accent : PuzzleUI.Panel;
+            PostcardCompletionGraphic.Set(tab.transform, PostcardProgress.Puzzle(catalog, puzzle, i));
         }
         var texture = catalog[puzzle].ImageForDifficulty(difficulty);
         bool completed = (PuzzleProgress.CompletedMask(puzzle, catalog.ProgressId) & (1 << difficulty)) != 0;
@@ -142,6 +145,7 @@ public class PuzzleLibrary
         var stars = MenuControls.Get<PuzzleStarsGraphic>(content, "Grade/Stars");
         stars.Stars = completed ? Mathf.Max(1, PuzzleProgress.BestStars(puzzle, difficulty, catalog.ProgressId)) : 0;
         stars.gameObject.SetActive(completed);
+        PostcardCompletionGraphic.Set(content, PostcardProgress.Puzzle(catalog, puzzle, difficulty));
         MenuControls.Bind(content, "Play", () => Launch(section, difficulty)).interactable = texture != null
             && (catalog[puzzle].starCost == 0 || StarEconomy.OwnsPuzzle(catalog, puzzle));
         MenuControls.Bind(content, "Back", () => Subchapters(chapter, page));

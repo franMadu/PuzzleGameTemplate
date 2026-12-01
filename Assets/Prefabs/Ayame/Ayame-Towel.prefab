@@ -1,0 +1,347 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5328722989366012626
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8799247487776767012}
+  - component: {fileID: 7918972427674712291}
+  - component: {fileID: 8827261817584973618}
+  - component: {fileID: 8293466925272453210}
+  - component: {fileID: 3094517482259882442}
+  - component: {fileID: 7386802177276620116}
+  m_Layer: 0
+  m_Name: Ayame-Towel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &8799247487776767012
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5328722989366012626}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 573296161004702375}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 800, y: 800}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &7918972427674712291
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5328722989366012626}
+  m_CullTransparentMesh: 1
+--- !u!114 &8827261817584973618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5328722989366012626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: -1067827879, guid: ee0c881265034e93b1b0683a6b790269, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 1
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8293466925272453210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5328722989366012626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 0
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 8827261817584973618}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7386802177276620116}
+        m_TargetAssemblyTypeName: OneHandPuzzle.Prototypes.NewPuzzle.CharacterInteractionPortrait,
+          OneHandPuzzle.CharacterInteraction
+        m_MethodName: Interact
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &3094517482259882442
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5328722989366012626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 14f8c3775e854aa88418dd5ef553298a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OneHandPuzzle.CharacterInteraction::OneHandPuzzle.Prototypes.NewPuzzle.PrototypeCharacterJiggle
+  meshColumns: 40
+  meshRows: 64
+  faceCenter: {x: 0.510008, y: 0.735}
+  faceRadius: {x: 0.09653509, y: 0.09}
+  idleSway: 1
+  swayPeriod: 4.8
+  hipSway: 0.012
+  shoulderCounterSway: 0.45
+  bodyTilt: 0.55
+  breathingLift: 0.0015
+  regions:
+  - name: Hair - crown
+    center: {x: 0.47886765, y: 0.9}
+    radius: {x: 0.14947368, y: 0.11}
+    direction: {x: 0.622807, y: 0.15}
+    frequency: 3.4
+    damping: 0.27
+    impulse: 0.45
+    maxDisplacement: 0.0063352827
+  - name: Hair - left strands
+    center: {x: 0.36676237, y: 0.715}
+    radius: {x: 0.07162281, y: 0.15}
+    direction: {x: 0.622807, y: -0.2}
+    frequency: 2.6
+    damping: 0.25
+    impulse: 0.65
+    maxDisplacement: 0.011545724
+  - name: Hair - right strands
+    center: {x: 0.600315, y: 0.69}
+    radius: {x: 0.056052636, y: 0.135}
+    direction: {x: -0.622807, y: 0.2}
+    frequency: 2.9
+    damping: 0.28
+    impulse: 0.6
+    maxDisplacement: 0.010262867
+  - name: Chest
+    center: {x: 0.5660606, y: 0.47}
+    radius: {x: 0.18684211, y: 0.14}
+    direction: {x: 0.049824562, y: 1}
+    frequency: 3.3
+    damping: 0.24
+    impulse: 1.05
+    maxDisplacement: 0.03193766
+  - name: Towel - lower hem
+    center: {x: 0.5349203, y: 0.22}
+    radius: {x: 0.19307017, y: 0.16}
+    direction: {x: 0.40482455, y: 0.7}
+    frequency: 2.1
+    damping: 0.38
+    impulse: 0.45
+    maxDisplacement: 0.01185118
+  - name: Shoulder - left
+    center: {x: 0.35119218, y: 0.6}
+    radius: {x: 0.07473684, y: 0.085}
+    direction: {x: -0.18684211, y: 1}
+    frequency: 3.2
+    damping: 0.42
+    impulse: 0.4
+    maxDisplacement: 0.008769615
+  - name: Shoulder - right
+    center: {x: 0.60654306, y: 0.595}
+    radius: {x: 0.056052636, y: 0.07}
+    direction: {x: 0.18684211, y: 1}
+    frequency: 3.4
+    damping: 0.4
+    impulse: 0.4
+    maxDisplacement: 0.007795214
+  - name: Thigh - left
+    center: {x: 0.44772726, y: 0.065}
+    radius: {x: 0.11833333, y: 0.095}
+    direction: {x: 0.21798246, y: 1}
+    frequency: 2.8
+    damping: 0.4
+    impulse: 0.6
+    maxDisplacement: 0.011592269
+  - name: Thigh - right
+    center: {x: 0.66570973, y: 0.055}
+    radius: {x: 0.09342106, y: 0.09}
+    direction: {x: -0.15570176, y: 1}
+    frequency: 3
+    damping: 0.38
+    impulse: 0.6
+    maxDisplacement: 0.011781981
+  - name: Glute - left contour
+    center: {x: 0.36676237, y: 0.155}
+    radius: {x: 0.09342106, y: 0.115}
+    direction: {x: 0.49824563, y: 0.6}
+    frequency: 2.7
+    damping: 0.35
+    impulse: 0.6
+    maxDisplacement: 0.010918643
+  - name: Glute - right contour
+    center: {x: 0.69062203, y: 0.145}
+    radius: {x: 0.07473684, y: 0.105}
+    direction: {x: -0.49824563, y: 0.6}
+    frequency: 2.9
+    damping: 0.36
+    impulse: 0.6
+    maxDisplacement: 0.010918643
+--- !u!114 &7386802177276620116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5328722989366012626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65c7c76129f43f841aa06984b6c6ccbb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OneHandPuzzle.CharacterInteraction::OneHandPuzzle.Prototypes.NewPuzzle.CharacterInteractionPortrait
+  profile: {fileID: 11400000, guid: e8aed4981366f274aaeac24203c992b7, type: 2}
+  jiggle: {fileID: 3094517482259882442}
+  mouth: {fileID: 5458010326412416603}
+--- !u!1 &8561794545930059175
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 573296161004702375}
+  - component: {fileID: 5853099188445059510}
+  - component: {fileID: 5458010326412416603}
+  m_Layer: 0
+  m_Name: Ayame Talking Mouth
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &573296161004702375
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8561794545930059175}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8799247487776767012}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &5853099188445059510
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8561794545930059175}
+  m_CullTransparentMesh: 1
+--- !u!114 &5458010326412416603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8561794545930059175}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4b4d21685ce4abcaedaa22bb56a09f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: OneHandPuzzle.CharacterInteraction::OneHandPuzzle.Prototypes.NewPuzzle.PrototypeTalkingMouthGraphic
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  portrait: {fileID: 8827261817584973618}
+  deformation: {fileID: 3094517482259882442}
+  openMouthTexture: {fileID: 2800000, guid: 53468e0aa64c4eec92d112e197d717cf, type: 3}
+  sourcePixels:
+    serializedVersion: 2
+    x: 585
+    y: 824
+    width: 100
+    height: 100
+  targetRegion:
+    serializedVersion: 2
+    x: 0.47288674
+    y: 0.65311
+    width: 0.079744816
+    height: 0.079744816
+  maskCenter: {x: 0.47, y: 0.55}
+  maskRadius: {x: 0.38, y: 0.35}
+  maskFeather: 0.2

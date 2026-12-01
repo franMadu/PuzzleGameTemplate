@@ -1,10 +1,13 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.UI;
 
 public class PuzzleMenu : MonoBehaviour
 {
     [SerializeField] private PuzzleCatalog catalog;
     [SerializeField] private RectTransform titleScreen;
+    [SerializeField] private Texture2D titleArtwork;
+    [SerializeField] private Texture2D titlePortrait;
+    [SerializeField] private TitleCover[] titleCovers;
     [SerializeField] private RectTransform mainScreen;
     [SerializeField] private RectTransform galleryScreen;
     [SerializeField] private RectTransform imageScreen;
@@ -18,6 +21,7 @@ public class PuzzleMenu : MonoBehaviour
     [SerializeField, HideInInspector] private int menuLayoutVersion;
     private int navigationSection;
     private RectTransform screen;
+    private MainMenuSaveControls saveControls;
     private int selected;
     private bool storyMode;
 
@@ -85,35 +89,51 @@ public class PuzzleMenu : MonoBehaviour
             var button = MenuControls.Bind(content, "Navigation/" + names[i], actions[i]);
             bool active = i == navigationSection;
             button.interactable = i != 1 || HasStory;
-            button.GetComponent<Image>().color = active ? PuzzleUI.Accent : PuzzleUI.Panel;
-            MenuControls.Get<Graphic>(button.transform, "Icon").color = active ? Color.white : PuzzleUI.Muted;
+            var summerTab = button.GetComponent<SummerNavigationEffect>();
+            if (summerTab != null) summerTab.SetSelected(active);
+            else
+            {
+                button.GetComponent<Image>().color = active ? PuzzleUI.Accent : PuzzleUI.Panel;
+                MenuControls.Get<Graphic>(button.transform, "Icon").color = active ? PuzzleUI.Ink : PuzzleUI.Muted;
+            }
         }
     }
 
     private void ShowTitle()
     {
         var content = Open(titleScreen);
-        MenuControls.SafeArea(content);
         MenuControls.Get<Text>(content, "Title").text = catalog.GameTitle;
-        MenuControls.Bind(content, "Start", () =>
-        {
-            PuzzleSession.TitleDismissed = true;
-            ShowMain();
-        });
+        bool saved = GameSave.Exists(catalog);
+        if (saveControls == null) saveControls = titleScreen.gameObject.AddComponent<MainMenuSaveControls>();
+        var cover = titleCovers != null && titleCovers.Length > 0
+            ? titleCovers[PuzzleSession.TitleCoverIndex(titleCovers.Length)]
+            : null;
+        if (cover?.Landscape == null || cover.Character == null) cover = null;
+        saveControls.Build(content, titleArtwork != null ? titleArtwork : catalog.MenuBackground, titlePortrait, cover, saved,
+            () => StartOrLoad(false), () => StartOrLoad(true), ExitGame);
     }
 
     public void ShowMain()
     {
         PuzzleSession.TitleDismissed = true;
         var content = Open(mainScreen);
-        MenuControls.SafeArea(content);
         var texture = GamePreferences.MenuBackground(catalog);
-        if (content.Find("Game Title") != null) MenuControls.Get<Text>(content, "Game Title").text = catalog.GameTitle;
+        var companion = content.GetComponentInChildren<MenuAyame>(true);
+        if (companion != null) companion.Build(catalog);
         if (content.Find("Story Card/Location") != null)
         {
-            string location = HasStory ? catalog.Story[StoryProgress.Completed(catalog) ? 0 : StoryProgress.CurrentIndex(catalog)].title : catalog[0].title;
+            PostcardCompletionGraphic.Set(content.Find("Story Card"), PostcardProgress.Story(catalog));
+            string location = HasStory
+                ? catalog.Story[StoryProgress.Completed(catalog) ? 0 : StoryProgress.CurrentIndex(catalog)].title
+                : catalog[0].title;
             MenuControls.Get<Text>(content, "Story Card/Location").text = location;
             CanvasText.Set(MenuControls.Get<Text>(content, "Story Card/State"), HasStory && StoryProgress.Completed(catalog) ? 1 : 0);
+        }
+        var header = (RectTransform)content.Find("Header");
+        if (header != null && header.Find("Title Screen") == null)
+        {
+            var template = MenuControls.Get<Button>(titleScreen, "Content/Start");
+            MainMenuSaveControls.AddTitleReturn(header, template, ShowTitle);
         }
         MenuControls.Get<Text>(content, "Wallet/Amount").text = StarEconomy.Balance(catalog).ToString();
         MenuControls.Bind(content, "Shop", () => ShowShop());
@@ -129,13 +149,7 @@ public class PuzzleMenu : MonoBehaviour
         MenuControls.Bind(content, "Gallery", () => ShowGallery());
         MenuControls.Bind(content, "Story", () =>
         {
-            selected = 0;
-            if (HasStory) selected = StoryProgress.PreviewPuzzle(catalog);
-            else
-            {
-                while (selected < catalog.Count && CompletedMask(selected) != 0) selected++;
-                if (selected == catalog.Count) selected = 0;
-            }
+            selected = HasStory ? StoryProgress.PreviewPuzzle(catalog) : FirstUnfinishedPuzzle();
             ShowSelection(true);
         });
         MenuControls.Bind(content, "Recap", () =>
@@ -143,6 +157,56 @@ public class PuzzleMenu : MonoBehaviour
             PuzzleSession.LibraryChapter = -1;
             ShowLibrary();
         }).interactable = HasStory;
+    }
+
+    private int FirstUnfinishedPuzzle()
+    {
+        int chapter = 0;
+        while (chapter < Unlocked - 1 && CompletedMask(chapter) != 0) chapter++;
+        return chapter;
+    }
+
+    private void StartOrLoad(bool newGame)
+    {
+        if (HasStory && !catalog.Story.Validate(catalog, out string error))
+        {
+            Debug.LogError(error, catalog);
+            return;
+        }
+
+        int chapter = newGame ? 0 : FirstUnfinishedPuzzle();
+        int difficulty = catalog[chapter].StoryDifficulty;
+        string destination = HasStory ? PuzzleSession.StoryScene : PuzzleSession.GameScenes[difficulty];
+        if (!Application.CanStreamedLevelBeLoaded(destination))
+        {
+            Debug.LogError($"No se puede cargar la escena {destination}.", this);
+            return;
+        }
+
+        ScreenTransition.Change(() =>
+        {
+            if (newGame) GameSave.StartNew(catalog);
+            PuzzleSession.TitleDismissed = true;
+            PuzzleSession.Chapter = chapter;
+            PuzzleSession.Difficulty = difficulty;
+            PuzzleSession.StoryMode = true;
+            PuzzleSession.EndReplay();
+            if (HasStory) StoryProgress.Begin(catalog);
+            ScreenTransition.LoadScene(destination);
+        });
+    }
+
+    private static void ExitGame()
+    {
+        ScreenTransition.Change(() =>
+        {
+            PlayerPrefs.Save();
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        });
     }
 
     private void ShowLibrary()
@@ -153,9 +217,12 @@ public class PuzzleMenu : MonoBehaviour
     }
 
     private void ShowShop(int page = 0, bool puzzles = false)
+        => ShowShopCategory(page, puzzles ? ShopCategory.Puzzles : ShopCategory.Wallpapers);
+
+    private void ShowShopCategory(int page, ShopCategory category)
     {
-        Open(shopScreen).GetComponent<StarShop>().Build(catalog, page, puzzles,
-            ShowShop, index => ShowShopPuzzle(index, 0, page), ShowMain);
+        Open(shopScreen).GetComponent<StarShop>().Build(catalog, page, category,
+            ShowShopCategory, index => ShowShopPuzzle(index, 0, page), ShowMain);
     }
 
     private void ShowShopPuzzle(int index, int difficulty, int page)
@@ -180,6 +247,7 @@ public class PuzzleMenu : MonoBehaviour
             int choice = i;
             MenuControls.Bind(content, "Difficulty " + i, () => ShowPuzzleDetails(index, choice, back)).GetComponent<Image>().color
                 = i == difficulty ? PuzzleUI.Accent : PuzzleUI.Panel;
+            PostcardCompletionGraphic.Set(content.Find("Difficulty " + i), PostcardProgress.Puzzle(catalog, index, i));
         }
         bool completed = (CompletedMask(index) & (1 << difficulty)) != 0;
         var image = catalog[index].ImageForDifficulty(difficulty);
@@ -189,6 +257,7 @@ public class PuzzleMenu : MonoBehaviour
         var stars = MenuControls.Get<PuzzleStarsGraphic>(content, "Grade/Stars");
         stars.Stars = PuzzleProgress.BestStars(index, difficulty, catalog.ProgressId);
         stars.gameObject.SetActive(completed);
+        PostcardCompletionGraphic.Set(content, PostcardProgress.Puzzle(catalog, index, difficulty));
         MenuControls.Bind(content, "Play", () =>
         {
             if (!StarEconomy.CanPlayPuzzle(catalog, index)) return;
@@ -216,7 +285,7 @@ public class PuzzleMenu : MonoBehaviour
                 () => ShowGallery(page, category), () => GamePreferences.SetMenuBackground(catalog, index),
                 GamePreferences.MenuBackgroundIndex(catalog) == index);
         else
-            imageScreen.GetComponent<GalleryImageViewer>().Build(catalog[index / 3].ImageForDifficulty(index % 3),
+            imageScreen.GetComponent<GalleryImageViewer>().Build(PuzzleGallery.Image(catalog, index),
                 () => ShowGallery(page, category));
     }
 
@@ -231,6 +300,7 @@ public class PuzzleMenu : MonoBehaviour
         MenuControls.SetTexture(MenuControls.Get<RawImage>(content, "Artwork"),
             completed ? catalog[selected].ImageForDifficulty(storyDifficulty) : null);
         content.Find("Hidden").gameObject.SetActive(!completed);
+        PostcardCompletionGraphic.Set(content, PostcardProgress.Puzzle(catalog, selected, storyDifficulty));
         MenuControls.Get<Text>(content, "Location").text = HasStory
             ? catalog.Story[StoryProgress.Completed(catalog) ? 0 : StoryProgress.CurrentIndex(catalog)].title
             : catalog[selected].title;
@@ -258,4 +328,3 @@ public class PuzzleMenu : MonoBehaviour
         ScreenTransition.LoadScene(PuzzleSession.GameScenes[PuzzleSession.Difficulty]);
     }
 }
-

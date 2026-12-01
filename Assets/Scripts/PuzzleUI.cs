@@ -3,9 +3,11 @@
 // Shared runtime colors. Static UI layout and styling live in the scene Canvases.
 public static class PuzzleUI
 {
-    public static readonly Color Background = new Color(0.043f, 0.078f, 0.102f);
-    public static readonly Color Panel = new Color(0.075f, 0.11f, 0.15f);
-    public static readonly Color Accent = new Color(0.64f, 0.46f, 0.23f);
-    public static readonly Color Ink = new Color(0.94f, 0.9f, 0.8f);
-    public static readonly Color Muted = new Color(0.63f, 0.73f, 0.75f);
+    public static readonly Color Background = new Color32(221, 246, 249, 255);
+    public static readonly Color Panel = new Color32(255, 251, 240, 255);
+    public static readonly Color Accent = new Color32(151, 226, 222, 255);
+    public static readonly Color Ink = new Color32(25, 65, 81, 255);
+    public static readonly Color Muted = new Color32(73, 105, 115, 255);
+    public static readonly Color Coral = new Color32(207, 67, 52, 255);
+    public static readonly Color Sun = new Color32(255, 202, 83, 255);
 }

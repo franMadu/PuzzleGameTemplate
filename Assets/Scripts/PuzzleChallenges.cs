@@ -22,6 +22,7 @@ public class PuzzleChallenges : MonoBehaviour
             int index = items[offset];
             bool available = StarEconomy.CanPlayPuzzle(catalog, index);
             bool paid = catalog[index].starCost > 0;
+            PostcardCompletionGraphic.Set(row, available ? PostcardProgress.PuzzleAny(catalog, index) : PostcardMark.None);
             int best = 0;
             for (int d = 0; d < 3; d++) best = Mathf.Max(best, PuzzleProgress.BestStars(index, d, catalog.ProgressId));
             MenuControls.Get<Text>(row, "Title").text = catalog[index].title;
@@ -39,5 +40,6 @@ public class PuzzleChallenges : MonoBehaviour
         CanvasText.Set(MenuControls.Get<Text>(transform, "Pages/Number"), 0, page+1, pages);
         MenuControls.Bind(transform, "Pages/Next", () => navigate(current+1)).interactable = page+1 < pages;
         MenuControls.Bind(transform, "Back", () => close());
+        GetComponent<PhotoCardGrid>()?.Refresh();
     }
 }
