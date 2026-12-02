@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Paper, postal details and the action share the same normalized layout.
+// The journal and its action share the same normalized layout.
 [RequireComponent(typeof(Image))]
 public sealed class StoryPostcardEffect : BaseMeshEffect
 {
@@ -17,60 +17,39 @@ public sealed class StoryPostcardEffect : BaseMeshEffect
         Color C(byte red, byte green, byte blue, byte alpha = 255) =>
             (Color)new Color32(red, green, blue, alpha) * graphic.color;
         Vector2 P(float x, float y) => new Vector2(r.xMin + x * r.width, r.yMin + y * r.height);
-        void Quad(float x0, float y0, float x1, float y1, Color bottom, Color top)
+        Rect Area(float x0, float y0, float x1, float y1)
         {
-            int start = mesh.currentVertCount;
-            mesh.AddVert(P(x0, y0), bottom, Vector2.zero); mesh.AddVert(P(x0, y1), top, Vector2.zero);
-            mesh.AddVert(P(x1, y1), top, Vector2.zero); mesh.AddVert(P(x1, y0), bottom, Vector2.zero);
-            mesh.AddTriangle(start, start + 1, start + 2); mesh.AddTriangle(start, start + 2, start + 3);
+            var min = P(x0, y0);
+            var max = P(x1, y1);
+            return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
         }
-        void Line(Vector2 a, Vector2 b, float width, Color tint)
-        {
-            Vector2 n = new Vector2(a.y - b.y, b.x - a.x).normalized * width * .5f;
-            int start = mesh.currentVertCount;
-            mesh.AddVert(a - n, tint, Vector2.zero); mesh.AddVert(a + n, tint, Vector2.zero);
-            mesh.AddVert(b + n, tint, Vector2.zero); mesh.AddVert(b - n, tint, Vector2.zero);
-            mesh.AddTriangle(start, start + 1, start + 2); mesh.AddTriangle(start, start + 2, start + 3);
-        }
+        void Panel(float x0, float y0, float x1, float y1, float radius, Color bottom, Color top)
+            => SummerPanelEffect.Rounded(mesh, Area(x0, y0, x1, y1), radius, bottom, top);
+        float unit = Mathf.Min(r.width, r.height);
+
         if (actionSurface)
         {
-            Quad(.49f, .065f, .94f, .265f, C(88, 49, 80), C(123, 75, 105));
-            Quad(.49f, .26f, .94f, .265f, C(190, 139, 163), C(190, 139, 163));
+            Panel(.51f, .080f, .953f, .253f, unit * .034f, C(92, 54, 82), C(122, 76, 105));
             return;
         }
-        Quad(0, -.018f, 1, .985f, C(39, 23, 31, 32), C(39, 23, 31, 32));
-        Quad(0, 0, 1, 1, C(219, 200, 172), C(238, 221, 194));
-        Quad(.003f, .007f, .997f, .993f, C(250, 241, 222), C(255, 250, 238));
-        Quad(.039f, .089f, .434f, .926f, C(216, 202, 181), C(239, 225, 203));
-        Line(P(.46f, .08f), P(.46f, .92f), 1, C(149, 113, 111, 65));
-        // Restrained paper fibres and ruled correspondence lines.
-        for (int i = 0; i < 27; i++)
+
+        Panel(.005f, -.035f, 1.005f, .965f, unit * .052f, C(47, 29, 42, 105), C(47, 29, 42, 40));
+        Panel(0, 0, 1, 1, unit * .052f, C(135, 85, 109), C(173, 120, 139));
+        Panel(.014f, .025f, .984f, .965f, unit * .038f, C(222, 200, 177), C(238, 218, 195));
+        Panel(.022f, .053f, .465f, .973f, unit * .036f, C(246, 232, 209), C(253, 246, 229));
+        Panel(.465f, .053f, .976f, .973f, unit * .036f, C(251, 240, 218), C(255, 250, 238));
+        Panel(.456f, .067f, .474f, .956f, unit * .005f, C(164, 120, 110, 75), C(164, 120, 110, 35));
+
+        // A mounted snapshot and the faint ruling of the facing page.
+        Panel(.050f, .107f, .426f, .906f, unit * .021f, C(204, 175, 151), C(222, 197, 173));
+        Panel(.055f, .117f, .421f, .899f, unit * .018f, C(255, 245, 221), C(255, 251, 240));
+        for (int i = 0; i < 4; i++)
         {
-            float y = .025f + i * .035f;
-            Line(P(.01f, y), P(.99f, y + .001f), .45f, C(147, 112, 81, 7));
+            float y = .305f + i * .077f;
+            var rule = C(146, 102, 117, 27);
+            Panel(.513f, y, .948f, y + .0025f, 0, rule, rule);
         }
-        for (int i = 0; i < 2; i++)
-            Line(P(.5f, .45f - i * .08f), P(.93f, .45f - i * .08f), .7f, C(127, 91, 106, 35));
-        // Perforated stamp: a small sea-green sun over waves, without gold ornament.
-        Quad(.855f, .765f, .95f, .94f, C(199, 220, 208), C(220, 232, 214));
-        for (int i = 0; i < 8; i++)
-        {
-            float x = .855f + i * .095f / 7;
-            Line(P(x, .765f), P(x, .775f), 1.8f, C(255, 250, 238));
-            Line(P(x, .93f), P(x, .94f), 1.8f, C(255, 250, 238));
-        }
-        for (int i = 0; i < 24; i++)
-        {
-            float a = i * Mathf.PI * 2 / 24, b = (i + 1) * Mathf.PI * 2 / 24;
-            Vector2 Sun(float angle) => P(.9025f, .87f) + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * r.height * .026f;
-            Line(Sun(a), Sun(b), 1.3f, C(89, 126, 117));
-        }
-        for (int row = 0; row < 2; row++)
-            for (int i = 0; i < 16; i++)
-            {
-                Vector2 Wave(int step) => P(.872f + step * .061f / 16,
-                    .803f + row * .022f + Mathf.Sin(step * Mathf.PI / 8) * .006f);
-                Line(Wave(i), Wave(i + 1), .8f, C(89, 126, 117));
-            }
+        Panel(.514f, .746f, .95f, .751f, 0, C(184, 145, 153), C(184, 145, 153));
+        Panel(.427f, .815f, .456f, .974f, unit * .010f, C(120, 156, 142), C(155, 181, 156));
     }
 }

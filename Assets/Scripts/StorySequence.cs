@@ -31,6 +31,7 @@ public class StoryStep
     public string id;
     public string title;
     public StoryStepKind kind;
+    [TextArea(2, 4)] public string journalSummary;
     public DialogueSequence conversation;
     [Tooltip("Índice de la imagen dentro del catálogo, empezando por cero.")]
     [Min(0)] public int puzzleIndex;

@@ -61,10 +61,6 @@ public static class SummerTravelMenuUpgrade
         var data = new SerializedObject(menu);
         var main = ((RectTransform)data.FindProperty("mainScreen").objectReferenceValue).Find("Content");
         StoryPostcardUpgrade.Apply(main);
-        Place(main.Find("Story Card"), .56f, .39f, .98f, .75f);
-        Place(main.Find("Story"), .56f, .39f, .98f, .75f);
-        var heading = main.Find("Story Card/Category").GetComponent<Text>();
-        heading.text = "UN VERANO PARA RECORDAR"; heading.fontSize = 15;
         Place(main.Find("Wallet"), .79f, .918f, .91f, .978f);
         Place(main.Find("Settings"), .935f, .918f, .985f, .978f);
         // Keep the welcome message on the postcard instead of overlaying the scenery.

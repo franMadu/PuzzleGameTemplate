@@ -28,6 +28,7 @@ public sealed class MainMenuSaveControls : MonoBehaviour
     private Material portraitMaterial;
     private Text heading;
     private Text tagline;
+    private Text copyright;
     private RectTransform card;
     private CanvasGroup contentGroup;
     private CanvasGroup dialog;
@@ -43,7 +44,8 @@ public sealed class MainMenuSaveControls : MonoBehaviour
     private bool hasSave;
     private bool animating;
 
-    public void Build(RectTransform content, Texture2D background, Texture2D character, TitleCover selectedCover, bool saved,
+    public void Build(RectTransform content, Texture2D background, Texture2D character, TitleCover selectedCover,
+        string copyrightNotice, bool saved,
         Action load, Action newGame, Action exit)
     {
         startNew = newGame;
@@ -59,6 +61,7 @@ public sealed class MainMenuSaveControls : MonoBehaviour
             if (contentGroup == null) contentGroup = content.gameObject.AddComponent<CanvasGroup>();
             cover = selectedCover;
             BuildArtwork(content, background, character);
+            BuildCopyright(content, copyrightNotice);
             template.gameObject.SetActive(false);
 
             card = new GameObject("Save Actions", typeof(RectTransform)).GetComponent<RectTransform>();
@@ -90,6 +93,15 @@ public sealed class MainMenuSaveControls : MonoBehaviour
         LinkActions(exitButton, newButton, null);
         ResizeToContent();
         StartCoroutine(FocusFirst(saved ? loadButton : newButton));
+    }
+
+    private void BuildCopyright(RectTransform content, string notice)
+    {
+        if (string.IsNullOrWhiteSpace(notice)) return;
+        copyright = Label(content, "Copyright", notice, Vector2.zero, Vector2.right, 17, false);
+        copyright.resizeTextMinSize = 10;
+        copyright.color = Ivory;
+        SetTitleTextOutline(copyright);
     }
 
     private void BuildArtwork(RectTransform content, Texture2D background, Texture2D character)
@@ -245,7 +257,10 @@ public sealed class MainMenuSaveControls : MonoBehaviour
         var screen = ((RectTransform)transform).rect.size;
         card.anchorMin = card.anchorMax = new Vector2(.5f, 0);
         card.pivot = new Vector2(.5f, 0);
-        card.anchoredPosition = new Vector2(0, 4);
+        float footerHeight = copyright == null ? 0 : Mathf.Clamp(area.y * .032f, 18, 30);
+        card.anchoredPosition = new Vector2(0, 4 + footerHeight);
+        if (copyright != null)
+            copyright.rectTransform.offsetMax = new Vector2(0, footerHeight);
         card.sizeDelta = new Vector2(Mathf.Min(620, area.x), Mathf.Clamp(area.y * .092f, 50, 76));
         PlaceAction(loadButton, 0, 3);
         PlaceAction(newButton, hasSave ? 1 : 0, hasSave ? 3 : 2);

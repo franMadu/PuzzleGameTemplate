@@ -2812,8 +2812,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 396585413}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.76}
-  m_AnchorMax: {x: 0.83, y: 0.9}
+  m_AnchorMin: {x: 0.51, y: 0.79}
+  m_AnchorMax: {x: 0.95, y: 0.93}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -2839,18 +2839,18 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 15
+    m_FontSize: 20
     m_FontStyle: 1
     m_BestFit: 1
-    m_MinSize: 10
-    m_MaxSize: 15
+    m_MinSize: 13
+    m_MaxSize: 20
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: UN VERANO PARA RECORDAR
+  m_Text: Diario de viaje
 --- !u!222 &104361198
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -10348,6 +10348,7 @@ GameObject:
   - component: {fileID: 396585415}
   - component: {fileID: 396585414}
   - component: {fileID: 396585416}
+  - component: {fileID: 1096132001}
   m_Layer: 5
   m_Name: Story Card
   m_TagString: Untagged
@@ -10374,8 +10375,8 @@ RectTransform:
   - {fileID: 868575722}
   m_Father: {fileID: 910000033}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.56, y: 0.39}
-  m_AnchorMax: {x: 0.98, y: 0.75}
+  m_AnchorMin: {x: 0.51, y: 0.36}
+  m_AnchorMax: {x: 0.98, y: 0.76}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -10430,6 +10431,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StoryPostcardEffect
   actionSurface: 0
+--- !u!114 &1096132001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 396585412}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f360f0739804a43a5f2a1adb3718447, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::StoryJournal
+  action: {fileID: 910000053}
 --- !u!1 &400285221
 GameObject:
   m_ObjectHideFlags: 0
@@ -12941,8 +12955,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 396585413}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.46}
-  m_AnchorMax: {x: 0.84, y: 0.73}
+  m_AnchorMin: {x: 0.51, y: 0.54}
+  m_AnchorMax: {x: 0.95, y: 0.73}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -18162,6 +18176,7 @@ MonoBehaviour:
   titleScreen: {fileID: 910000002}
   titleArtwork: {fileID: 2800000, guid: 7415081c924749c8bdcdeb8a93c98e99, type: 3}
   titlePortrait: {fileID: 2800000, guid: 3cc389764faa3c74bb8bada0dc3f471a, type: 3}
+  titleCopyright: "\xA9 2026 One Hand Games"
   titleCovers:
   - landscape: {fileID: 2800000, guid: f55fde01ed484276aa45e98d1d9a71ba, type: 3}
     wideLandscape: {fileID: 2800000, guid: d6c14df9d58e497f8f1f0d9ae45b185e, type: 3}
@@ -19454,8 +19469,8 @@ RectTransform:
   - {fileID: 910000058}
   m_Father: {fileID: 910000033}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.56, y: 0.39}
-  m_AnchorMax: {x: 0.98, y: 0.75}
+  m_AnchorMin: {x: 0.51, y: 0.36}
+  m_AnchorMax: {x: 0.98, y: 0.76}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -19573,8 +19588,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 910000053}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.09}
-  m_AnchorMax: {x: 0.93, y: 0.23}
+  m_AnchorMin: {x: 0.53, y: 0.10}
+  m_AnchorMax: {x: 0.93, y: 0.234}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -33475,7 +33490,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.85490197, g: 0.93333334, b: 0.92941177, a: 1}
+  m_Color: {r: 0.91, g: 0.85, b: 0.80, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -33550,7 +33565,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.09803922, g: 0.25490198, b: 0.31764707, a: 1}
+  m_Color: {r: 0.33, g: 0.24, b: 0.30, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -33631,7 +33646,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.09803922, g: 0.25490198, b: 0.31764707, a: 1}
+  m_Color: {r: 0.42, g: 0.30, b: 0.35, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -39207,7 +39222,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Un verano para recordar
+  m_Text: UN VERANO PARA RECORDAR
 --- !u!222 &1038781022
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -60907,7 +60922,6 @@ GameObject:
   - component: {fileID: 2017812235}
   - component: {fileID: 2017812238}
   - component: {fileID: 2017812237}
-  - component: {fileID: 2017812236}
   m_Layer: 5
   m_Name: State
   m_TagString: Untagged
@@ -60929,26 +60943,11 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 396585413}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.3}
-  m_AnchorMax: {x: 0.94, y: 0.43}
+  m_AnchorMin: {x: 0.51, y: 0.29}
+  m_AnchorMax: {x: 0.95, y: 0.53}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2017812236
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2017812234}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1944668d924e407387e4daa1ed76227e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CanvasText
-  formats:
-  - "Contin\xFAa tu viaje"
-  - "Historia completada \xB7 Volver a empezar"
 --- !u!114 &2017812237
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -60962,7 +60961,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
   m_Material: {fileID: 0}
-  m_Color: {r: 0.5372549, g: 0.43137255, b: 0.45882353, a: 1}
+  m_Color: {r: 0.40, g: 0.30, b: 0.35, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -60971,18 +60970,18 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 18
-    m_FontStyle: 0
+    m_FontSize: 22
+    m_FontStyle: 2
     m_BestFit: 1
-    m_MinSize: 12
-    m_MaxSize: 18
+    m_MinSize: 13
+    m_MaxSize: 22
     m_Alignment: 3
     m_AlignByGeometry: 0
     m_RichText: 1
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "Contin\xFAa tu viaje"
+  m_Text: Tu aventura empieza aquí.
 --- !u!222 &2017812238
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -64691,8 +64690,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 396585413}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.045, y: 0.1}
-  m_AnchorMax: {x: 0.428, y: 0.915}
+  m_AnchorMin: {x: 0.063, y: 0.132}
+  m_AnchorMax: {x: 0.413, y: 0.883}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -66457,8 +66456,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 396585413}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.84, y: 0.54}
-  m_AnchorMax: {x: 0.97, y: 0.74}
+  m_AnchorMin: {x: 0.30, y: 0.70}
+  m_AnchorMax: {x: 0.42, y: 0.90}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}

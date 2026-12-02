@@ -86,7 +86,11 @@ public static class GameplayCanvasUpgrade
         var background = root.Find("Background");
         if (background != null) background.GetComponent<Image>().color = PuzzleUI.Background;
         var puzzle = root.GetComponent<PuzzleSceneController>();
-        if (puzzle != null) Puzzle(puzzle);
+        if (puzzle != null)
+        {
+            Puzzle(puzzle);
+            ApplyPuzzleTravelStyle(puzzle);
+        }
         var story = root.GetComponent<StorySceneController>();
         if (story != null)
         {
@@ -184,6 +188,116 @@ public static class GameplayCanvasUpgrade
         Caption(c.Find("Play Again/Label"), "Repetir", 22);
         Place(c.Find("Back"), .77f, .11f, .96f, .18f); StyleButton(c.Find("Back"), false);
         Caption(c.Find("Back/Label"), "Menú principal", 20);
+    }
+
+    public static void ApplyPuzzleTravelStyle(PuzzleSceneController controller)
+    {
+        var layout = Reference<GameObject>(controller, "gameLayout").transform;
+        var result = Reference<RectTransform>(controller, "victoryScreen").Find("Content");
+        var background = controller.transform.Find("Background");
+        var backdrop = Node(background, "Summer Backdrop");
+        Place(backdrop, 0, 0, 1, 1);
+        var gradient = backdrop.GetComponent<SummerBackdropGraphic>() ?? backdrop.gameObject.AddComponent<SummerBackdropGraphic>();
+        gradient.raycastTarget = false;
+        background.GetComponent<Image>().color = PuzzleUI.Panel;
+
+        TravelHeader(layout, "Back to Menu");
+        var frame = (RectTransform)layout.Find("Board Frame");
+        Fixed(frame, new Vector2(.5f, .52f), Vector2.zero, Vector2.one * 664, Vector2.one * .5f);
+        TravelPaper(frame);
+        var board = Reference<RectTransform>(controller.GetComponent<Puzzle>(), "board");
+        board.GetComponent<Image>().color = new Color32(131, 109, 111, 255);
+        var tray = layout.GetComponent<PuzzleTravelLayout>() ?? layout.gameObject.AddComponent<PuzzleTravelLayout>();
+        var serialized = new SerializedObject(tray);
+        serialized.FindProperty("boardFrame").objectReferenceValue = frame;
+        serialized.ApplyModifiedPropertiesWithoutUndo();
+
+        var footer = Node(layout, "Puzzle Notes", true);
+        Place(footer, .012f, .012f, .988f, .172f);
+        footer.SetSiblingIndex(1);
+        TravelPaper(footer);
+        Place(layout.Find("Status"), .040f, .091f, .61f, .155f);
+        TravelText(layout.Find("Status"), PuzzleUI.TravelInk, 14, 24, TextAnchor.MiddleLeft);
+        Place(layout.Find("Instructions"), .040f, .027f, .61f, .087f);
+        TravelText(layout.Find("Instructions"), PuzzleUI.TravelMuted, 12, 19, TextAnchor.MiddleLeft);
+        Place(layout.Find("Shuffle Button"), .64f, .034f, .96f, .148f);
+        TravelButton(layout.Find("Shuffle Button"), "Shuffle Label", false);
+        Place(layout.Find("Continue After Reveal"), .64f, .034f, .96f, .148f);
+        TravelButton(layout.Find("Continue After Reveal"), "Label", true);
+
+        TravelHeader(result, "Back");
+        var paper = Node(result, "Result Paper", true);
+        paper.SetAsFirstSibling();
+        TravelPaper(paper);
+        var artwork = MenuControls.Get<RawImage>(result, "Artwork");
+        var mount = artwork.GetComponent<Outline>() ?? artwork.gameObject.AddComponent<Outline>();
+        mount.effectColor = PuzzleUI.Panel;
+        mount.effectDistance = new Vector2(6, -6);
+        TravelText(result.Find("Result Label"), PuzzleUI.TravelMuted, 12, 19, TextAnchor.MiddleCenter);
+        TravelText(result.Find("Moves"), PuzzleUI.TravelInk, 13, 23, TextAnchor.MiddleCenter);
+        TravelText(result.Find("Best"), PuzzleUI.TravelMuted, 12, 19, TextAnchor.MiddleLeft);
+        TravelText(result.Find("Star Reward"), PuzzleUI.TravelInk, 13, 22, TextAnchor.MiddleCenter);
+        TravelButton(result.Find("Next"), "Label", true);
+        TravelButton(result.Find("Play Again"), "Label", false);
+        PuzzleTravelLayout.ArrangeResult(result, false);
+        if (result.GetComponent<PuzzleTravelLayout>() == null) result.gameObject.AddComponent<PuzzleTravelLayout>();
+        EditorSceneManager.MarkSceneDirty(controller.gameObject.scene);
+    }
+
+    private static void TravelHeader(Transform content, string backName)
+    {
+        var heading = content.Find("Header");
+        Place(heading, .012f, .886f, .988f, .992f);
+        TravelPaper(heading);
+        var back = content.Find(backName);
+        Place(back, .031f, .907f, .205f, .972f);
+        TravelButton(back, "Label", false);
+        Place(content.Find("Title"), .23f, .903f, .74f, .975f);
+        TravelText(content.Find("Title"), PuzzleUI.TravelInk, 14, 30, TextAnchor.MiddleLeft);
+        var wallet = content.Find("Wallet");
+        Place(wallet, .765f, .906f, .967f, .974f);
+        var image = wallet.GetComponent<Image>();
+        image.color = PuzzleUI.TravelAccent;
+        Rounded(image, 10);
+        TravelText(wallet.Find("Amount"), PuzzleUI.TravelInk, 13, 26, TextAnchor.MiddleLeft);
+    }
+
+    private static void TravelPaper(Transform owner)
+    {
+        var rounded = owner.GetComponent<SummerPanelEffect>();
+        if (rounded != null) Object.DestroyImmediate(rounded);
+        var surface = owner.GetComponent<TravelPostcardEffect>() ?? owner.gameObject.AddComponent<TravelPostcardEffect>();
+        surface.Layout = TravelPaperLayout.Paper;
+        var image = owner.GetComponent<Image>();
+        image.color = Color.white;
+        image.raycastTarget = false;
+    }
+
+    private static void TravelButton(Transform owner, string labelName, bool primary)
+    {
+        StyleButton(owner, primary);
+        var image = owner.GetComponent<Image>();
+        image.color = primary ? PuzzleUI.TravelAction : PuzzleUI.Panel;
+        Rounded(image, 10);
+        TravelText(owner.Find(labelName), primary ? Color.white : PuzzleUI.TravelInk, 12, 23, TextAnchor.MiddleCenter);
+        Place(owner.Find(labelName), .05f, .08f, .95f, .92f);
+    }
+
+    private static void Rounded(Image image, float radius)
+    {
+        var effect = image.GetComponent<SummerPanelEffect>() ?? image.gameObject.AddComponent<SummerPanelEffect>();
+        effect.Radius = radius;
+    }
+
+    private static void TravelText(Transform owner, Color color, int min, int max, TextAnchor alignment)
+    {
+        var label = owner.GetComponent<Text>();
+        label.color = color;
+        label.alignment = alignment;
+        label.fontSize = max;
+        label.resizeTextForBestFit = true;
+        label.resizeTextMinSize = min;
+        label.resizeTextMaxSize = max;
     }
 
     private static void Finish(RectTransform panel, string heading, string message)

@@ -20,7 +20,7 @@ public static class TravelPostcardsUpgrade
         var data = new SerializedObject(menu);
         Transform Content(string field) => ((RectTransform)data.FindProperty(field).objectReferenceValue).Find("Content");
         var font = Content("mainScreen").Find("Story Card/Location").GetComponent<Text>().font;
-        Mark(Content("mainScreen").Find("Story Card"), .84f, .54f, .97f, .74f);
+        Mark(Content("mainScreen").Find("Story Card"), .30f, .70f, .42f, .90f);
         foreach (string field in new[] { "chaptersScreen", "subchaptersScreen", "galleryScreen", "shopScreen", "challengesScreen", "difficultyScreen", "selectionScreen", "settingsScreen" })
         {
             var content = Content(field);
@@ -123,11 +123,9 @@ public static class TravelPostcardsUpgrade
             Place(content.Find("Options"), .875f, .915f, .985f, .98f);
         }
         var main = Content("mainScreen");
-        Fit(main.Find("Story Card/Category").GetComponent<Text>(), 10, 15);
-        Place(main.Find("Story Card/Location"), .50f, .46f, .84f, .73f);
+        Fit(main.Find("Story Card/Category").GetComponent<Text>(), 13, 20);
         Fit(main.Find("Story Card/Location").GetComponent<Text>(), 18, 28);
-        Fit(main.Find("Story Card/State").GetComponent<Text>(), 12, 18);
-        Place(main.Find("Story/Label"), .50f, .09f, .93f, .23f);
+        Fit(main.Find("Story Card/State").GetComponent<Text>(), 13, 22);
         Fit(main.Find("Story/Label").GetComponent<Text>(), 14, 24);
         var settings = Content("settingsScreen");
         // Challenges has no categories: discard the empty backdrop inherited from the shop.

@@ -7,6 +7,7 @@ public class PuzzleMenu : MonoBehaviour
     [SerializeField] private RectTransform titleScreen;
     [SerializeField] private Texture2D titleArtwork;
     [SerializeField] private Texture2D titlePortrait;
+    [SerializeField] private string titleCopyright;
     [SerializeField] private TitleCover[] titleCovers;
     [SerializeField] private RectTransform mainScreen;
     [SerializeField] private RectTransform galleryScreen;
@@ -109,8 +110,9 @@ public class PuzzleMenu : MonoBehaviour
             ? titleCovers[PuzzleSession.TitleCoverIndex(titleCovers.Length)]
             : null;
         if (cover?.Landscape == null || cover.Character == null) cover = null;
-        saveControls.Build(content, titleArtwork != null ? titleArtwork : catalog.MenuBackground, titlePortrait, cover, saved,
-            () => StartOrLoad(false), () => StartOrLoad(true), ExitGame);
+        saveControls.Build(content, titleArtwork != null ? titleArtwork : catalog.MenuBackground, titlePortrait, cover,
+            titleCopyright, saved,
+            ShowMain, () => StartAdventure(true), ExitGame);
     }
 
     public void ShowMain()
@@ -120,15 +122,8 @@ public class PuzzleMenu : MonoBehaviour
         var texture = GamePreferences.MenuBackground(catalog);
         var companion = content.GetComponentInChildren<MenuAyame>(true);
         if (companion != null) companion.Build(catalog);
-        if (content.Find("Story Card/Location") != null)
-        {
-            PostcardCompletionGraphic.Set(content.Find("Story Card"), PostcardProgress.Story(catalog));
-            string location = HasStory
-                ? catalog.Story[StoryProgress.Completed(catalog) ? 0 : StoryProgress.CurrentIndex(catalog)].title
-                : catalog[0].title;
-            MenuControls.Get<Text>(content, "Story Card/Location").text = location;
-            CanvasText.Set(MenuControls.Get<Text>(content, "Story Card/State"), HasStory && StoryProgress.Completed(catalog) ? 1 : 0);
-        }
+        var journal = content.Find("Story Card")?.GetComponent<StoryJournal>();
+        if (journal != null) journal.Show(catalog, FirstUnfinishedPuzzle());
         var header = (RectTransform)content.Find("Header");
         if (header != null && header.Find("Title Screen") == null)
         {
@@ -147,11 +142,7 @@ public class PuzzleMenu : MonoBehaviour
             settings.GetComponent<SettingsMenu>().Build(ShowMain);
         });
         MenuControls.Bind(content, "Gallery", () => ShowGallery());
-        MenuControls.Bind(content, "Story", () =>
-        {
-            selected = HasStory ? StoryProgress.PreviewPuzzle(catalog) : FirstUnfinishedPuzzle();
-            ShowSelection(true);
-        });
+        MenuControls.Bind(content, "Story", () => StartAdventure(false));
         MenuControls.Bind(content, "Recap", () =>
         {
             PuzzleSession.LibraryChapter = -1;
@@ -166,7 +157,7 @@ public class PuzzleMenu : MonoBehaviour
         return chapter;
     }
 
-    private void StartOrLoad(bool newGame)
+    private void StartAdventure(bool newGame)
     {
         if (HasStory && !catalog.Story.Validate(catalog, out string error))
         {
@@ -246,7 +237,7 @@ public class PuzzleMenu : MonoBehaviour
         {
             int choice = i;
             MenuControls.Bind(content, "Difficulty " + i, () => ShowPuzzleDetails(index, choice, back)).GetComponent<Image>().color
-                = i == difficulty ? PuzzleUI.Accent : PuzzleUI.Panel;
+                = i == difficulty ? PuzzleUI.TravelAccent : PuzzleUI.Panel;
             PostcardCompletionGraphic.Set(content.Find("Difficulty " + i), PostcardProgress.Puzzle(catalog, index, i));
         }
         bool completed = (CompletedMask(index) & (1 << difficulty)) != 0;
@@ -312,13 +303,7 @@ public class PuzzleMenu : MonoBehaviour
     {
         if (storyMode && HasStory)
         {
-            if (!catalog.Story.Validate(catalog, out string error))
-            {
-                Debug.LogError(error, catalog);
-                return;
-            }
-            StoryProgress.Begin(catalog);
-            ScreenTransition.LoadScene(PuzzleSession.StoryScene);
+            StartAdventure(false);
             return;
         }
         if (selected >= Unlocked) return;
