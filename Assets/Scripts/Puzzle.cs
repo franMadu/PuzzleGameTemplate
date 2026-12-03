@@ -11,16 +11,15 @@ public class Puzzle : MonoBehaviour
     public int Stars => PuzzleRating.StarsFor(moves, MinimumMoves);
     public bool IsRevealingCompletion { get; private set; }
     public event System.Action Completed;
+    public event System.Action MoveCommitted;
     [SerializeField] private Texture2D puzzleImage;
     [SerializeField] private RectTransform board;
     [SerializeField] private PuzzleTile[] tiles;
     [SerializeField] private Text status;
     [SerializeField, Min(0.01f)] private float slideDuration = 0.16f;
-    [SerializeField, Min(0)] private float completionFlashInDuration = 1f;
-    [SerializeField, Min(0)] private float completionFlashOutDuration = 1.1f;
+    [SerializeField, Min(0)] private float completionRevealDuration = .35f;
     [SerializeField, Min(0)] private float completedImageHoldDuration = 0.9f;
     [SerializeField] private RawImage completedImage;
-    [SerializeField] private Image completionFlash;
     private PuzzleTile[] cells;
     private bool initialized;
     private int emptyCell = 8;
@@ -30,12 +29,17 @@ public class Puzzle : MonoBehaviour
     private bool inputBlocked;
     private PuzzleTile draggedTile;
     private PuzzleShuffle.Deal initialDeal;
+    private PuzzleShuffle.Deal fixedDeal;
+    private int? guidedCell;
+    internal RectTransform Board => board;
+    internal int EmptyCell => emptyCell;
 #if UNITY_EDITOR
     private PuzzleGodModeHints godHints;
 #endif
 
     public bool CanMove(PuzzleTile tile) => !ScreenTransition.IsBusy && !inputBlocked && !busy && !solved && tile != null &&
         (draggedTile == null || draggedTile == tile) &&
+        (!guidedCell.HasValue || tile.Cell == guidedCell.Value) &&
         Mathf.Abs(tile.Cell / Size - emptyCell / Size) +
         Mathf.Abs(tile.Cell % Size - emptyCell % Size) == 1;
 
@@ -44,11 +48,13 @@ public class Puzzle : MonoBehaviour
         if (!initialized) Configure(puzzleImage, 3);
     }
 
-    public void Configure(Texture2D texture, int size)
+    public void Configure(Texture2D texture, int size, PuzzleShuffle.Deal deal = null)
     {
         Suspend();
         initialized = true;
         puzzleImage = texture;
+        fixedDeal = deal;
+        SetGuidedCell(null);
         Size = Mathf.Clamp(size, 3, 5);
         int count = Size * Size - 1;
         if (tiles.Length < count)
@@ -81,7 +87,7 @@ public class Puzzle : MonoBehaviour
 
     public void Shuffle()
     {
-        if (ScreenTransition.IsBusy || IsRevealingCompletion || inputBlocked || busy || draggedTile != null || !initialized) return;
+        if (ScreenTransition.IsBusy || solved || inputBlocked || busy || draggedTile != null || !initialized || fixedDeal != null) return;
         ScreenTransition.Change(ShuffleBoard);
     }
 
@@ -90,7 +96,7 @@ public class Puzzle : MonoBehaviour
         if (inputBlocked || busy || draggedTile != null) return;
         if (!initialized) return;
         ResetCompletionVisuals();
-        initialDeal = PuzzleShuffle.Create(Size, Random.Range(0, int.MaxValue));
+        initialDeal = fixedDeal ?? PuzzleShuffle.Create(Size, Random.Range(0, int.MaxValue));
         MinimumMoves = initialDeal.MinimumMoves;
         System.Array.Clear(cells, 0, cells.Length);
         emptyCell = cells.Length - 1;
@@ -99,7 +105,7 @@ public class Puzzle : MonoBehaviour
         for (int cell = 0; cell < initialDeal.Tiles.Length; cell++)
         {
             int index = initialDeal.Tiles[cell];
-            if (index < 0) continue;
+            if (index < 0) { emptyCell = cell; continue; }
             var tile = tiles[index];
             cells[cell] = tile;
             tile.Cell = cell;
@@ -107,8 +113,11 @@ public class Puzzle : MonoBehaviour
         }
         UpdateStatus();
 #if UNITY_EDITOR
-        if (godHints == null) godHints = gameObject.AddComponent<PuzzleGodModeHints>();
-        godHints.ResetBoard(this, cells, initialDeal.Solution);
+        if (fixedDeal == null)
+        {
+            if (godHints == null) godHints = gameObject.AddComponent<PuzzleGodModeHints>();
+            godHints.ResetBoard(this, cells, initialDeal.Solution);
+        }
 #endif
     }
 
@@ -120,6 +129,8 @@ public class Puzzle : MonoBehaviour
     }
 
     public void SetInputBlocked(bool blocked) => inputBlocked = blocked;
+
+    public void SetGuidedCell(int? cell) => guidedCell = cell;
 
     public void Suspend()
     {
@@ -188,6 +199,7 @@ public class Puzzle : MonoBehaviour
             UpdateStatus();
         }
         busy = false;
+        if (commit) MoveCommitted?.Invoke();
         if (commit && solved)
         {
             StartCoroutine(RevealCompletedImage());
@@ -203,37 +215,24 @@ public class Puzzle : MonoBehaviour
         float side = Mathf.Min(puzzleImage.width, puzzleImage.height);
         float width = side / puzzleImage.width, height = side / puzzleImage.height;
         completedImage.uvRect = new Rect((1 - width) / 2, (1 - height) / 2, width, height);
-        completedImage.gameObject.SetActive(false);
+        completedImage.color = new Color(1, 1, 1, 0);
         completedImage.transform.SetAsLastSibling();
-        completionFlash.raycastTarget = false;
-        completionFlash.color = new Color(1, 1, 1, 0);
-        completionFlash.gameObject.SetActive(true);
-        completionFlash.transform.SetAsLastSibling();
-        yield return FadeCompletionFlash(0, 1, completionFlashInDuration);
-        // Replace the grid while the white layer fully covers it, including the empty cell.
         completedImage.gameObject.SetActive(true);
-        yield return null;
-        yield return FadeCompletionFlash(1, 0, completionFlashOutDuration);
-        completionFlash.gameObject.SetActive(false);
-        if (completedImageHoldDuration > 0) yield return new WaitForSecondsRealtime(completedImageHoldDuration);
-        IsRevealingCompletion = false;
-    }
-
-    private IEnumerator FadeCompletionFlash(float from, float to, float duration)
-    {
-        for (float elapsed = 0; elapsed < duration; elapsed += Time.unscaledDeltaTime)
+        // Dissolve the seams and fill the empty cell with the completed illustration.
+        for (float elapsed = 0; elapsed < completionRevealDuration; elapsed += Time.unscaledDeltaTime)
         {
-            completionFlash.color = new Color(1, 1, 1, Mathf.Lerp(from, to, Mathf.SmoothStep(0, 1, elapsed / duration)));
+            completedImage.color = new Color(1, 1, 1, Mathf.SmoothStep(0, 1, elapsed / completionRevealDuration));
             yield return null;
         }
-        completionFlash.color = new Color(1, 1, 1, to);
+        completedImage.color = Color.white;
+        if (completedImageHoldDuration > 0) yield return new WaitForSecondsRealtime(completedImageHoldDuration);
+        IsRevealingCompletion = false;
     }
 
     private void ResetCompletionVisuals()
     {
         IsRevealingCompletion = false;
         if (completedImage != null) completedImage.gameObject.SetActive(false);
-        if (completionFlash != null) completionFlash.gameObject.SetActive(false);
     }
 
     private void UpdateStatus()

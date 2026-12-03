@@ -74,6 +74,8 @@ public class DialogueLine
     public Sprite rightCharacter;
     public bool hideLeftCharacter;
     public bool hideRightCharacter;
+    [Min(0)] public float pauseAfter;
+    [Min(0)] public int guidedMoves;
 }
 
 [CreateAssetMenu(menuName = "One Hand Puzzle/Dialogue")]
@@ -83,6 +85,7 @@ public class DialogueSequence : ScriptableObject
     [SerializeField] private Texture2D background;
     [Tooltip("Música de fondo en bucle. Vacío deja esta conversación sin música.")]
     [SerializeField] private AudioClip music;
+    [SerializeField] private bool preventSkipping;
     [Tooltip("Reparto de la conversación. Los personajes sin retrato no ocupan puestos visibles.")]
     [SerializeField] private DialogueCharacter[] characters;
     [Tooltip("Comenzar sin retratos y mostrar cada personaje cuando habla por primera vez. Desactivado: comienzan los dos primeros personajes con retrato.")]
@@ -102,6 +105,7 @@ public class DialogueSequence : ScriptableObject
     public Sprite RightCharacter => rightCharacter;
     public Texture2D Background => background;
     public AudioClip Music => music;
+    public bool PreventSkipping => preventSkipping;
     public DialogueCharacter[] Characters => characters ?? Array.Empty<DialogueCharacter>();
     public bool EnterOnFirstSpeech => enterOnFirstSpeech;
     public DialogueOutfitSelection[] InitialOutfits => initialOutfits ?? Array.Empty<DialogueOutfitSelection>();

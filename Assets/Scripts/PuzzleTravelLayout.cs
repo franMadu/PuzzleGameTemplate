@@ -5,6 +5,13 @@ public sealed class PuzzleTravelLayout : MonoBehaviour
 {
     [SerializeField] private RectTransform boardFrame;
     private bool? portrait;
+    private bool reserveDialogueSpace;
+
+    public void ReserveDialogueSpace()
+    {
+        reserveDialogueSpace = true;
+        Arrange();
+    }
 
     private void OnEnable() => Arrange();
     private void OnRectTransformDimensionsChange() => Arrange();
@@ -15,10 +22,7 @@ public sealed class PuzzleTravelLayout : MonoBehaviour
         if (area.x <= 0 || area.y <= 0) return;
         if (boardFrame != null)
         {
-            // Scaling the frame keeps the board and its drag coordinates in the same local space.
-            if (boardFrame.rect.width <= 0 || boardFrame.rect.height <= 0) return;
-            float scale = Mathf.Min(area.x * .93f / boardFrame.rect.width, area.y * .68f / boardFrame.rect.height);
-            boardFrame.localScale = new Vector3(scale, scale, 1);
+            ArrangeBoard(area);
             return;
         }
 
@@ -28,30 +32,87 @@ public sealed class PuzzleTravelLayout : MonoBehaviour
         ArrangeResult(transform, narrow);
     }
 
+    private void ArrangeBoard(Vector2 area)
+    {
+        float frameSize = boardFrame.rect.width;
+        if (frameSize <= 0) return;
+
+        float header = Mathf.Min(area.y * .17f, 60);
+        float action = Mathf.Min(area.y * .17f, 54);
+        float gap = Mathf.Min(area.y * .015f, 16);
+        float side = Mathf.Min(area.x * .98f, area.y - header - action - 4 * gap);
+        float boardMiddle = (action - header) * .5f;
+        float boardX = 0;
+        if (reserveDialogueSpace)
+        {
+            bool wide = area.x >= area.y * 1.08f;
+            float boardBottom = area.y * -.19f;
+            float boardLimit = wide ? area.y * .5f - header - gap :
+                Mathf.Clamp(area.y * .5f - 380, area.y * .10f, area.y * .24f);
+            side = Mathf.Min(area.x * (wide ? .52f : .91f), boardLimit - boardBottom);
+            boardMiddle = (boardBottom + boardLimit) * .5f;
+            boardX = wide ? area.x * .215f : Mathf.Min(area.x * .10f, (area.x - side) * .5f - gap);
+        }
+        float rowBottom = boardMiddle - side * .5f - gap - action;
+        float rowWidth = Mathf.Max(side, Mathf.Min(area.x * .80f, 380));
+        float actionWidth = Mathf.Min(rowWidth * .32f, 124);
+        float backWidth = Mathf.Min(area.x * .24f, 124);
+        float top = area.y * .5f;
+        float boardTop = boardMiddle + side * .5f;
+        bool titleAboveBoard = !reserveDialogueSpace && top - boardTop >= 2 * (header + gap);
+        float titleTop = titleAboveBoard ? boardTop + gap + header : top;
+        float titleHalfWidth = (titleAboveBoard ? side : area.x - 2 * (backWidth + gap)) * .5f;
+
+        // Keep tile positions and drag coordinates in the board's original local space.
+        boardFrame.anchorMin = boardFrame.anchorMax = Vector2.one * .5f;
+        boardFrame.anchoredPosition = new Vector2(boardX, boardMiddle);
+        boardFrame.localScale = Vector3.one * (side / frameSize);
+
+        PlaceFromCenter("Back to Menu", -area.x * .5f, top - header, -area.x * .5f + backWidth, top);
+        PlaceFromCenter("Title", -titleHalfWidth, titleTop - header, titleHalfWidth, titleTop);
+        PlaceFromCenter("Status", -rowWidth * .5f, rowBottom, rowWidth * .5f - actionWidth - gap, rowBottom + action);
+        PlaceFromCenter("Shuffle Button", rowWidth * .5f - actionWidth, rowBottom, rowWidth * .5f, rowBottom + action);
+
+        float continueWidth = Mathf.Min(rowWidth, 240);
+        PlaceFromCenter("Continue After Reveal", -continueWidth * .5f, rowBottom, continueWidth * .5f, rowBottom + action);
+    }
+
+    private void PlaceFromCenter(string child, float left, float bottom, float right, float top)
+    {
+        var rect = (RectTransform)transform.Find(child);
+        rect.anchorMin = rect.anchorMax = Vector2.one * .5f;
+        rect.offsetMin = new Vector2(left, bottom);
+        rect.offsetMax = new Vector2(right, top);
+    }
+
     public static void ArrangeResult(Transform content, bool narrow)
     {
         if (narrow)
         {
-            Place(content, "Result Paper", .035f, .025f, .965f, .88f);
-            Place(content, "Artwork", .105f, .47f, .895f, .84f);
-            Place(content, "Result Label", .10f, .414f, .90f, .461f);
-            Place(content, "Grade", .28f, .345f, .72f, .407f);
-            Place(content, "Moves", .10f, .296f, .90f, .34f);
-            Place(content, "Best", .12f, .246f, .88f, .289f);
-            Place(content, "Star Reward", .10f, .189f, .90f, .24f);
-            Place(content, "Next", .10f, .109f, .90f, .174f);
-            Place(content, "Play Again", .10f, .046f, .90f, .096f);
+            Place(content, "Result Paper", .035f, .025f, .965f, .975f);
+            Place(content, "Result Label", .09f, .933f, .91f, .963f);
+            Place(content, "Title", .09f, .878f, .91f, .929f);
+            Place(content, "Artwork", .10f, .48f, .90f, .87f);
+            Place(content, "Grade", .28f, .404f, .72f, .465f);
+            Place(content, "Moves", .10f, .349f, .90f, .397f);
+            Place(content, "Best", .15f, .295f, .85f, .344f);
+            Place(content, "Star Reward", .10f, .231f, .90f, .283f);
+            Place(content, "Next", .10f, .132f, .90f, .205f);
+            Place(content, "Play Again", .10f, .054f, .45f, .12f);
+            Place(content, "Back", .48f, .054f, .90f, .12f);
             return;
         }
-        Place(content, "Result Paper", .035f, .085f, .965f, .87f);
-        Place(content, "Artwork", .065f, .145f, .515f, .815f);
-        Place(content, "Result Label", .55f, .755f, .935f, .818f);
-        Place(content, "Grade", .627f, .64f, .858f, .738f);
-        Place(content, "Moves", .55f, .55f, .935f, .625f);
-        Place(content, "Best", .55f, .474f, .935f, .539f);
-        Place(content, "Star Reward", .55f, .365f, .935f, .455f);
-        Place(content, "Next", .55f, .23f, .935f, .329f);
-        Place(content, "Play Again", .55f, .121f, .935f, .20f);
+        Place(content, "Result Paper", .075f, .09f, .925f, .91f);
+        Place(content, "Artwork", .105f, .15f, .505f, .85f);
+        Place(content, "Result Label", .54f, .818f, .89f, .866f);
+        Place(content, "Title", .54f, .739f, .89f, .815f);
+        Place(content, "Grade", .61f, .63f, .82f, .731f);
+        Place(content, "Moves", .54f, .548f, .89f, .62f);
+        Place(content, "Best", .565f, .47f, .865f, .538f);
+        Place(content, "Star Reward", .54f, .377f, .89f, .451f);
+        Place(content, "Next", .54f, .239f, .89f, .346f);
+        Place(content, "Play Again", .54f, .142f, .70f, .225f);
+        Place(content, "Back", .71f, .142f, .89f, .225f);
     }
 
     private static void Place(Transform content, string child, float left, float bottom, float right, float top)

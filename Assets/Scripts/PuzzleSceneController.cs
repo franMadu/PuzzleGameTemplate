@@ -10,6 +10,7 @@ public class PuzzleSceneController : MonoBehaviour
     [SerializeField] private Puzzle puzzle;
     [SerializeField] private GameObject gameLayout;
     [SerializeField] private Text gameTitle;
+    [SerializeField] private SummerBackdropGraphic gameplayBackdrop;
     [SerializeField] private DialogueController dialogue;
     [SerializeField, Range(3, 5)] private int boardSize = 3;
     private int chapter;
@@ -27,9 +28,21 @@ public class PuzzleSceneController : MonoBehaviour
     {
         // Opening any difficulty scene directly in the editor uses the first image.
         storyMode = PuzzleSession.StoryMode;
+        int storyIndex = -1;
+        if (catalog.Story != null && (storyMode || PuzzleSession.IsReplay))
+        {
+            int index = PuzzleSession.IsReplay ? PuzzleSession.ReplayIndex : StoryProgress.CurrentIndex(catalog);
+            if (index >= 0 && index < catalog.Story.Count && catalog.Story[index].kind == StoryStepKind.Tutorial)
+            {
+                BeginTutorial(catalog.Story[index], catalog.Story.MomentAt(index));
+                enabled = false;
+                return;
+            }
+        }
         if (PuzzleSession.IsReplay)
         {
             replayStep = PuzzleSession.ReplayIndex;
+            storyIndex = replayStep;
             chapter = catalog.Story[replayStep].puzzleIndex;
         }
         else if (storyMode && catalog.Story != null)
@@ -37,6 +50,7 @@ public class PuzzleSceneController : MonoBehaviour
             int index = StoryProgress.CurrentIndex(catalog);
             if (index < catalog.Story.Count && catalog.Story[index].kind == StoryStepKind.Puzzle)
             {
+                storyIndex = index;
                 storyStepId = catalog.Story[index].id;
                 chapter = catalog.Story[index].puzzleIndex;
             }
@@ -66,12 +80,48 @@ public class PuzzleSceneController : MonoBehaviour
                 return;
             }
         }
+        if (storyIndex >= 0) ScreenTransition.QueueSceneClock(catalog.Story.MomentAt(storyIndex));
         puzzle.Completed += OnCompleted;
         dialogue.ActiveChanged += OnDialogueActiveChanged;
         CanvasText.Set(gameTitle, Difficulty, catalog[chapter].title);
         MenuControls.Bind(gameLayout.transform, "Back to Menu",
             () => ReturnToMenu(PuzzleMenuPage.Main));
         PlayAgain();
+    }
+
+    private void BeginTutorial(StoryStep step, StoryStep moment)
+    {
+        ScreenTransition.QueueSceneClock(moment);
+        gameTitle.text = step.title;
+        gameTitle.color = new Color32(255, 249, 234, 255);
+        var titleOutline = gameTitle.gameObject.AddComponent<Outline>();
+        titleOutline.effectColor = new Color32(30, 25, 30, 230);
+        titleOutline.effectDistance = new Vector2(1.5f, 1.5f);
+        SetBoardControlsVisible(false);
+        completionContinue.gameObject.SetActive(false);
+        gameLayout.transform.Find("Back to Menu").gameObject.SetActive(false);
+        gameLayout.SetActive(true);
+        MenuControls.SafeArea((RectTransform)gameLayout.transform);
+        gameLayout.GetComponent<PuzzleTravelLayout>().ReserveDialogueSpace();
+        gameplayBackdrop.SetSceneryOverride(step.conversation.Background);
+        var tutorial = gameObject.AddComponent<PuzzleTutorial>();
+        tutorial.Begin(puzzle, dialogue, step, (RectTransform)gameLayout.transform, gameTitle, () =>
+        {
+            if (PuzzleSession.IsReplay) PuzzleSession.ReplayIndex++;
+            else StoryProgress.Advance(catalog, step.id);
+            ContinueStory();
+        });
+    }
+
+    private void ContinueStory()
+    {
+        int index = PuzzleSession.IsReplay ? PuzzleSession.ReplayIndex : StoryProgress.CurrentIndex(catalog);
+        bool hasNext = index < catalog.Story.Count && (!PuzzleSession.IsReplay || index <= PuzzleSession.ReplayEnd);
+        if (hasNext)
+            ScreenTransition.LoadStoryScene(PuzzleSession.StoryScene, catalog.Story.MomentAt(index),
+                gameplayBackdrop.mainTexture, gameplayBackdrop.material);
+        else
+            ScreenTransition.LoadScene(PuzzleSession.StoryScene);
     }
 
     private void Start()
@@ -97,8 +147,7 @@ public class PuzzleSceneController : MonoBehaviour
     {
         if (completionRoutine != null) { StopCoroutine(completionRoutine); completionRoutine = null; }
         completionContinue.gameObject.SetActive(false);
-        var shuffle = gameLayout.transform.Find("Shuffle Button");
-        if (shuffle != null) shuffle.gameObject.SetActive(true);
+        SetBoardControlsVisible(true);
         dialogue.Cancel();
         if (victoryScreen != null)
         {
@@ -106,9 +155,10 @@ public class PuzzleSceneController : MonoBehaviour
         }
         gameLayout.SetActive(true);
         MenuControls.SafeArea((RectTransform)gameLayout.transform);
-        UpdateWallet(gameLayout.transform);
-        puzzle.Configure(catalog[chapter].ImageForDifficulty(Difficulty), boardSize);
-        GameAudio.PlayMusic(catalog[chapter].music, this);
+        var currentPuzzle = catalog[chapter];
+        gameplayBackdrop.SetSceneryOverride(currentPuzzle.backdrop);
+        puzzle.Configure(currentPuzzle.ImageForDifficulty(Difficulty), boardSize);
+        GameAudio.PlayMusic(currentPuzzle.music, this);
     }
 
     private void ReturnToMenu(PuzzleMenuPage page)
@@ -124,6 +174,7 @@ public class PuzzleSceneController : MonoBehaviour
 
     private void OnCompleted()
     {
+        SetBoardControlsVisible(false);
         earnedStars = PuzzleProgress.Complete(chapter, Difficulty, catalog.Count, puzzle.Moves, puzzle.MinimumMoves, catalog.ProgressId,
             catalog[chapter].starCost == 0);
         if (SequenceStory)
@@ -138,8 +189,6 @@ public class PuzzleSceneController : MonoBehaviour
     {
         while (puzzle.IsRevealingCompletion) yield return null;
         completionRoutine = null;
-        var shuffle = gameLayout.transform.Find("Shuffle Button");
-        if (shuffle != null) shuffle.gameObject.SetActive(false);
         MenuControls.Bind(gameLayout.transform, "Continue After Reveal", () =>
         {
             if (ScreenTransition.IsBusy || puzzle.IsRevealingCompletion) return;
@@ -164,7 +213,6 @@ public class PuzzleSceneController : MonoBehaviour
         victoryScreen.SetAsLastSibling();
         var content = victoryScreen.Find("Content");
         MenuControls.SafeArea((RectTransform)content);
-        UpdateWallet(content);
         CanvasText.Set(MenuControls.Get<Text>(content, "Star Reward"), 0, earnedStars, StarEconomy.Balance(catalog));
         MenuControls.Get<Text>(content, "Title").text = catalog[chapter].title;
         MenuControls.SetTexture(MenuControls.Get<RawImage>(content, "Artwork"), catalog[chapter].ImageForDifficulty(Difficulty));
@@ -176,7 +224,7 @@ public class PuzzleSceneController : MonoBehaviour
         if (replayStep >= 0 || SequenceStory)
         {
             CanvasText.Set(nextLabel, replayStep >= 0 ? 0 : 1);
-            MenuControls.Bind(content, "Next", () => ScreenTransition.LoadScene(PuzzleSession.StoryScene));
+            MenuControls.Bind(content, "Next", ContinueStory);
         }
         else if (storyMode && next)
         {
@@ -196,9 +244,9 @@ public class PuzzleSceneController : MonoBehaviour
         MenuControls.Bind(content, "Back", () => ReturnToMenu(PuzzleMenuPage.Main));
     }
 
-    private void UpdateWallet(Transform content)
+    private void SetBoardControlsVisible(bool visible)
     {
-        if (content.Find("Wallet/Amount") != null)
-            MenuControls.Get<Text>(content, "Wallet/Amount").text = StarEconomy.Balance(catalog).ToString();
+        gameLayout.transform.Find("Status").gameObject.SetActive(visible);
+        gameLayout.transform.Find("Shuffle Button").gameObject.SetActive(visible);
     }
 }

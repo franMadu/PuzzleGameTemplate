@@ -1,0 +1,183 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd5e33e446cc4bc88bde152074d89f2a, type: 3}
+  m_Name: Llegada
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
+  background: {fileID: 2800000, guid: 2817811a870795f4ca7c20f563101f94, type: 3}
+  music: {fileID: 0}
+  preventSkipping: 1
+  characters:
+  - {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+  - {fileID: 11400000, guid: efc6751b13354184b0a802be49df9394, type: 2}
+  enterOnFirstSpeech: 0
+  initialOutfits:
+  - character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    outfit: prologo_v5
+  initialExpressions: []
+  leftCharacter: {fileID: 0}
+  rightCharacter: {fileID: 0}
+  leftCharacterFacing: 0
+  rightCharacterFacing: 0
+  lines:
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    outfit: 
+    expression: default
+    reactions: []
+    speaker: 
+    text: "Ya estoy en casa. \xBFMam\xE1? \xBFPap\xE1? \xBFEstais en casa?"
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 1.5
+    guidedMoves: 0
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    outfit: 
+    expression: default
+    reactions: []
+    speaker: 
+    text: "No hay nadie, pasa, r\xE1pido."
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 0
+    guidedMoves: 0
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: efc6751b13354184b0a802be49df9394, type: 2}
+    outfit: 
+    expression: 
+    reactions: []
+    speaker: 
+    text: "Con\u2026 con permiso."
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 0
+    guidedMoves: 0
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    outfit: 
+    expression: sonrisa
+    reactions: []
+    speaker: 
+    text: "Vamos a mi cuarto, tengo la caja fuerte ah\xED."
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 1
+    guidedMoves: 0
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 8300000, guid: d4e14db6fdc54270a66dc6f0f3db0b76, type: 3}
+    soundEffectVolume: 0.8
+    character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    outfit: 
+    expression: default
+    reactions: []
+    speaker: 
+    text: "Deber\xEDa estar por aqu\xED."
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 1
+    guidedMoves: 0
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    outfit: 
+    expression: sonrisa
+    reactions: []
+    speaker: 
+    text: "Aqu\xED est\xE1."
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 0
+    guidedMoves: 0
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: efc6751b13354184b0a802be49df9394, type: 2}
+    outfit: 
+    expression: 
+    reactions: []
+    speaker: 
+    text: "\xBFEstar\xE1n seguras ah\xED dentro?"
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 0
+    guidedMoves: 0
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    outfit: 
+    expression: impaciencia
+    reactions: []
+    speaker: 
+    text: "Que s\xED, pesado, solo tengo que ense\xF1arte c\xF3mo se abre. Presta
+      atenci\xF3n."
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 0
+    guidedMoves: 0

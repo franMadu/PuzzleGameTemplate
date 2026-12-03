@@ -199,67 +199,84 @@ public static class GameplayCanvasUpgrade
         Place(backdrop, 0, 0, 1, 1);
         var gradient = backdrop.GetComponent<SummerBackdropGraphic>() ?? backdrop.gameObject.AddComponent<SummerBackdropGraphic>();
         gradient.raycastTarget = false;
+        gradient.material = AssetDatabase.LoadAssetAtPath<Material>("Assets/Art/UI/PuzzleBackdrop.mat");
+        var landscape = new SerializedObject(gradient);
+        landscape.FindProperty("scenery").objectReferenceValue = AssetDatabase.LoadAssetAtPath<Texture2D>(
+            "Assets/Art/Backgrounds/Camino_bosque_tropical/Camino_bosque_tropical_mediodia.png");
+        landscape.ApplyModifiedPropertiesWithoutUndo();
+        var controllerData = new SerializedObject(controller);
+        controllerData.FindProperty("gameplayBackdrop").objectReferenceValue = gradient;
+        controllerData.ApplyModifiedPropertiesWithoutUndo();
         background.GetComponent<Image>().color = PuzzleUI.Panel;
 
-        TravelHeader(layout, "Back to Menu");
+        layout.Find("Header").gameObject.SetActive(false);
+        layout.Find("Wallet").gameObject.SetActive(false);
+        layout.Find("Instructions").gameObject.SetActive(false);
+        var oldNotes = layout.Find("Puzzle Notes");
+        if (oldNotes != null) oldNotes.gameObject.SetActive(false);
+
+        Place(layout.Find("Back to Menu"), 0, .925f, .13f, 1);
+        QuietTravelButton(layout.Find("Back to Menu"), "Label");
+        Place(layout.Find("Title"), .15f, .925f, .85f, 1);
+        TravelText(layout.Find("Title"), PuzzleUI.TravelInk, 14, 26, TextAnchor.MiddleCenter);
         var frame = (RectTransform)layout.Find("Board Frame");
-        Fixed(frame, new Vector2(.5f, .52f), Vector2.zero, Vector2.one * 664, Vector2.one * .5f);
-        TravelPaper(frame);
+        Fixed(frame, Vector2.one * .5f, Vector2.zero, Vector2.one * 650, Vector2.one * .5f);
+        var postcard = frame.GetComponent<TravelPostcardEffect>();
+        if (postcard != null) Object.DestroyImmediate(postcard);
+        var rim = frame.GetComponent<Image>();
+        rim.color = PuzzleUI.Panel;
+        Rounded(rim, 7);
         var board = Reference<RectTransform>(controller.GetComponent<Puzzle>(), "board");
-        board.GetComponent<Image>().color = new Color32(131, 109, 111, 255);
+        board.GetComponent<Image>().color = new Color32(170, 143, 148, 255);
+        var flash = board.Find("Completion Flash");
+        if (flash != null) Object.DestroyImmediate(flash.gameObject);
         var tray = layout.GetComponent<PuzzleTravelLayout>() ?? layout.gameObject.AddComponent<PuzzleTravelLayout>();
         var serialized = new SerializedObject(tray);
         serialized.FindProperty("boardFrame").objectReferenceValue = frame;
         serialized.ApplyModifiedPropertiesWithoutUndo();
 
-        var footer = Node(layout, "Puzzle Notes", true);
-        Place(footer, .012f, .012f, .988f, .172f);
-        footer.SetSiblingIndex(1);
-        TravelPaper(footer);
-        Place(layout.Find("Status"), .040f, .091f, .61f, .155f);
-        TravelText(layout.Find("Status"), PuzzleUI.TravelInk, 14, 24, TextAnchor.MiddleLeft);
-        Place(layout.Find("Instructions"), .040f, .027f, .61f, .087f);
-        TravelText(layout.Find("Instructions"), PuzzleUI.TravelMuted, 12, 19, TextAnchor.MiddleLeft);
-        Place(layout.Find("Shuffle Button"), .64f, .034f, .96f, .148f);
-        TravelButton(layout.Find("Shuffle Button"), "Shuffle Label", false);
-        Place(layout.Find("Continue After Reveal"), .64f, .034f, .96f, .148f);
+        Place(layout.Find("Status"), .22f, .008f, .65f, .078f);
+        var status = layout.Find("Status").GetComponent<Text>();
+        Formats(status, "Movimientos: {0} · Objetivo: {1}");
+        status.text = "Movimientos: 0 · Objetivo: 0";
+        status.horizontalOverflow = HorizontalWrapMode.Wrap;
+        TravelText(status.transform, PuzzleUI.TravelInk, 11, 20, TextAnchor.MiddleLeft);
+        Place(layout.Find("Shuffle Button"), .67f, .008f, .78f, .078f);
+        Caption(layout.Find("Shuffle Button/Shuffle Label"), "Mezclar", 18);
+        QuietTravelButton(layout.Find("Shuffle Button"), "Shuffle Label");
+        Place(layout.Find("Continue After Reveal"), .35f, .008f, .65f, .078f);
         TravelButton(layout.Find("Continue After Reveal"), "Label", true);
+        layout.Find("Continue After Reveal/Label").GetComponent<Text>().text = "Continuar";
 
-        TravelHeader(result, "Back");
+        result.Find("Header").gameObject.SetActive(false);
+        result.Find("Wallet").gameObject.SetActive(false);
+        TravelText(result.Find("Title"), PuzzleUI.TravelInk, 14, 32, TextAnchor.MiddleCenter);
         var paper = Node(result, "Result Paper", true);
         paper.SetAsFirstSibling();
         TravelPaper(paper);
         var artwork = MenuControls.Get<RawImage>(result, "Artwork");
         var mount = artwork.GetComponent<Outline>() ?? artwork.gameObject.AddComponent<Outline>();
         mount.effectColor = PuzzleUI.Panel;
-        mount.effectDistance = new Vector2(6, -6);
-        TravelText(result.Find("Result Label"), PuzzleUI.TravelMuted, 12, 19, TextAnchor.MiddleCenter);
-        TravelText(result.Find("Moves"), PuzzleUI.TravelInk, 13, 23, TextAnchor.MiddleCenter);
+        mount.effectDistance = new Vector2(4, -4);
+        TravelText(result.Find("Result Label"), PuzzleUI.TravelMuted, 11, 15, TextAnchor.MiddleCenter);
+        var moves = result.Find("Moves").GetComponent<Text>();
+        Formats(moves, "{0} movimientos · Objetivo: {1}");
+        TravelText(moves.transform, PuzzleUI.TravelInk, 13, 22, TextAnchor.MiddleCenter);
         TravelText(result.Find("Best"), PuzzleUI.TravelMuted, 12, 19, TextAnchor.MiddleLeft);
-        TravelText(result.Find("Star Reward"), PuzzleUI.TravelInk, 13, 22, TextAnchor.MiddleCenter);
+        TravelText(result.Find("Star Reward"), PuzzleUI.TravelMuted, 12, 18, TextAnchor.MiddleCenter);
         TravelButton(result.Find("Next"), "Label", true);
-        TravelButton(result.Find("Play Again"), "Label", false);
+        QuietTravelButton(result.Find("Play Again"), "Label");
+        QuietTravelButton(result.Find("Back"), "Label");
         PuzzleTravelLayout.ArrangeResult(result, false);
         if (result.GetComponent<PuzzleTravelLayout>() == null) result.gameObject.AddComponent<PuzzleTravelLayout>();
         EditorSceneManager.MarkSceneDirty(controller.gameObject.scene);
     }
 
-    private static void TravelHeader(Transform content, string backName)
+    private static void QuietTravelButton(Transform owner, string labelName)
     {
-        var heading = content.Find("Header");
-        Place(heading, .012f, .886f, .988f, .992f);
-        TravelPaper(heading);
-        var back = content.Find(backName);
-        Place(back, .031f, .907f, .205f, .972f);
-        TravelButton(back, "Label", false);
-        Place(content.Find("Title"), .23f, .903f, .74f, .975f);
-        TravelText(content.Find("Title"), PuzzleUI.TravelInk, 14, 30, TextAnchor.MiddleLeft);
-        var wallet = content.Find("Wallet");
-        Place(wallet, .765f, .906f, .967f, .974f);
-        var image = wallet.GetComponent<Image>();
-        image.color = PuzzleUI.TravelAccent;
-        Rounded(image, 10);
-        TravelText(wallet.Find("Amount"), PuzzleUI.TravelInk, 13, 26, TextAnchor.MiddleLeft);
+        TravelButton(owner, labelName, false);
+        owner.GetComponent<Image>().color = new Color32(255, 251, 240, 132);
+        TravelText(owner.Find(labelName), PuzzleUI.TravelInk, 11, 18, TextAnchor.MiddleCenter);
     }
 
     private static void TravelPaper(Transform owner)

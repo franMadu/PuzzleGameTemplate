@@ -13,8 +13,37 @@ MonoBehaviour:
   m_Name: Story
   m_EditorClassIdentifier: 
   steps:
+  - id: prologo-llegada
+    title: 28 de junio · Prólogo
+    sceneDate: 28 de junio
+    sceneHour: 20
+    kind: 0
+    requiredIntro: 1
+    journalSummary: Shouta lleva a Kaito a su cuarto para enseñarle la caja fuerte.
+    conversation: {fileID: 11400000, guid: 35791869fb074b18a08abafc820276b9, type: 2}
+  - id: prologo-tutorial
+    title: La caja fuerte
+    kind: 2
+    requiredIntro: 1
+    journalSummary: Shouta enseña a Kaito a abrir la caja con el rompecabezas de Sonya.
+    conversation: {fileID: 11400000, guid: 1098d598a9d94ca2841e4e10ba4540cc, type: 2}
+    tutorialImage: {fileID: 2800000, guid: 0bcfd96fb88ecfc4da45f2c94c65941f, type: 3}
+  - id: prologo-revistas
+    title: Las revistas de Kaito
+    kind: 0
+    requiredIntro: 1
+    journalSummary: Kaito tiene algo que guardar antes de que su madre lo encuentre.
+    conversation: {fileID: 11400000, guid: aebdfb0f446c44aa8054c4a0eadc42d0, type: 2}
+  - id: prologo-despedida
+    title: Hasta la vuelta
+    kind: 0
+    requiredIntro: 1
+    journalSummary: Antes de irse, Kaito y Shouta hablan del viaje de verano.
+    conversation: {fileID: 11400000, guid: 545d6dd8d69c44a28782260277f8975b, type: 2}
   - id: chapter-1-1
     title: "Cap\xEDtulo 1 \xB7 1-1"
+    sceneDate: 1 de julio
+    sceneHour: 16
     kind: 0
     journalSummary: "El viaje a casa de la abuela está a punto de terminar."
     conversation: {fileID: 11400000, guid: d376fc8d7fddff5478b411378afa6378, type: 2}
@@ -62,6 +91,12 @@ MonoBehaviour:
     conversation: {fileID: 11400000, guid: f196a59d125107a46a175dbca9f87bb8, type: 2}
     puzzleIndex: 0
   chapters:
+  - title: 28 de junio
+    subchapters:
+    - title: Prólogo
+      firstStepId: prologo-llegada
+      lastStepId: prologo-despedida
+      wallpaperRewards: []
   - title: "Cap\xEDtulo 1"
     subchapters:
     - title: 1-1

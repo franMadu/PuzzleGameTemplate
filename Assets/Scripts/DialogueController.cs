@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
@@ -23,7 +24,7 @@ public class DialogueController : MonoBehaviour
     public bool IsDialogueHidden { get; private set; }
     public int PageIndex { get; private set; }
     public int PageCount => pages.Count;
-    public bool IsTransitioning => Replacing(leftFocus) || Replacing(rightFocus);
+    public bool IsTransitioning => backgroundFade != null || Replacing(leftFocus) || Replacing(rightFocus);
     public event Action<bool> ActiveChanged;
 
     private sealed class Page
@@ -43,6 +44,8 @@ public class DialogueController : MonoBehaviour
         public DialogueCharacter rightActor;
         public bool leftFacesLeft;
         public bool rightFacesLeft;
+        public float pauseAfter;
+        public int guidedMoves;
     }
 
     private enum Motion { None, Focus, Exit, Enter }
@@ -76,11 +79,14 @@ public class DialogueController : MonoBehaviour
     private Text bodyText;
     private Button advanceButton;
     private Button skipButton;
+    private Button backButton;
     private RectTransform dialogueBox;
     private GameObject nextIcon;
     private Button restoreButton;
     private RectTransform speakerTab;
     private RawImage backdrop;
+    private RawImage incomingBackdrop;
+    private Coroutine backgroundFade;
     private Image leftCharacter;
     private Image rightCharacter;
     private readonly CharacterFocus leftFocus = new CharacterFocus();
@@ -92,12 +98,55 @@ public class DialogueController : MonoBehaviour
     private float revealProgress;
     private bool smoothPlayback;
     private bool finishing;
+    private Action<int> puzzlePrompt;
+    private bool waitingForPuzzle;
+    private bool canSkip;
+    private bool canReturnToMenu;
+    private bool keepStageOnFinish;
+    private bool stageHeld;
+    private float advanceAfter;
     private float TextSpeed => GamePreferences.CharactersPerSecond(charactersPerSecond);
+    internal Texture StageBackground => backdrop != null ? backdrop.texture : null;
 
     public void PlaySmooth(DialogueSequence sequence, Texture2D image = null, Action finished = null)
         => ScreenTransition.Change(() => { if (this != null) Play(sequence, image, finished, true); });
 
     public void Play(DialogueSequence sequence, Texture2D image = null, Action finished = null, bool smoothTransitions = false)
+        => PlayInternal(sequence, image, finished, smoothTransitions, null);
+
+    internal void PlayStoryConversation(DialogueSequence sequence, Action finished, bool keepStage, bool fadeOnFinish,
+        bool allowMenuReturn)
+        => PlayInternal(sequence, null, finished, fadeOnFinish, null, keepStage, allowMenuReturn);
+
+    public void PlayAlongsidePuzzle(DialogueSequence sequence, RectTransform layout, Action<int> prompt, Action finished)
+    {
+        EnsureUI();
+        screen.GetComponent<Graphic>().raycastTarget = false;
+        var content = (RectTransform)dialogueBox.parent;
+        content.anchorMin = layout.anchorMin;
+        content.anchorMax = layout.anchorMax;
+        content.offsetMin = layout.offsetMin;
+        content.offsetMax = layout.offsetMax;
+        dialogueBox.anchorMin = new Vector2(.02f, .015f);
+        dialogueBox.anchorMax = new Vector2(.98f, .23f);
+        dialogueBox.offsetMin = dialogueBox.offsetMax = Vector2.zero;
+        bodyText.rectTransform.offsetMin = new Vector2(16, 11);
+        bodyText.rectTransform.offsetMax = new Vector2(-36, -10);
+        bodyText.fontSize = Mathf.Clamp(Mathf.RoundToInt(layout.rect.height * .042f), 18, 30);
+        speakerTab.sizeDelta = new Vector2(156, Mathf.Min(37, layout.rect.height * .065f));
+        var portrait = leftCharacter.rectTransform;
+        // Keep the story portrait at its authored scale and put the playable board in front.
+        portrait.SetParent(layout, false);
+        portrait.SetAsFirstSibling();
+        portrait.anchorMin = portrait.anchorMax = new Vector2(.27f, 1);
+        portrait.pivot = new Vector2(.5f, 1);
+        portrait.anchoredPosition = leftFocus.basePosition = new Vector2(0, -64);
+        dialogueBox.Find("Hide").gameObject.SetActive(false);
+        PlayInternal(sequence, null, finished, false, prompt, allowMenuReturn: false);
+    }
+
+    private void PlayInternal(DialogueSequence sequence, Texture2D image, Action finished, bool smoothTransitions,
+        Action<int> prompt, bool keepStage = false, bool allowMenuReturn = true)
     {
         EnsureUI();
         var panel = MenuControls.Get<Image>(screen, "Content/Dialogue Box");
@@ -105,6 +154,14 @@ public class DialogueController : MonoBehaviour
         panelColor.a = GamePreferences.DialogueOpacity(dialogueOpacity);
         panel.color = panelColor;
         Cancel();
+        bool continueStage = stageHeld && !ScreenTransition.IsBusy;
+        stageHeld = false;
+        keepStageOnFinish = keepStage;
+        puzzlePrompt = prompt;
+        canSkip = prompt == null && (sequence == null || !sequence.PreventSkipping);
+        skipButton.gameObject.SetActive(canSkip);
+        canReturnToMenu = allowMenuReturn;
+        backButton.gameObject.SetActive(canReturnToMenu);
         smoothPlayback = smoothTransitions;
         finishing = false;
         GameAudio.PlayMusic(sequence != null ? sequence.Music : null, this);
@@ -123,6 +180,7 @@ public class DialogueController : MonoBehaviour
                         background = stage.Line.background, soundEffect = stage.Line.soundEffect,
                         musicAction = stage.Line.musicAction, music = stage.Line.music,
                         soundEffectVolume = stage.Line.soundEffectVolume,
+                        pauseAfter = stage.Line.pauseAfter, guidedMoves = stage.Line.guidedMoves,
                         speaker = stage.Speaker != null ? stage.Speaker.DisplayName : stage.Line.speaker,
                         text = stage.Line.text, isThought = stage.Line.isThought, speakerSide = stage.SpeakingSide,
                         leftActor = stage.Left, rightActor = stage.Right,
@@ -145,6 +203,7 @@ public class DialogueController : MonoBehaviour
                     else if (line.rightCharacter != null) right = line.rightCharacter;
                     AddPages(new Page { speaker = line.speaker, text = line.text, isThought = line.isThought, speakerSide = line.speakerSide,
                         background = line.background, soundEffect = line.soundEffect, soundEffectVolume = line.soundEffectVolume,
+                        pauseAfter = line.pauseAfter, guidedMoves = line.guidedMoves,
                         musicAction = line.musicAction, music = line.music,
                         leftCharacter = left, rightCharacter = right, leftFacesLeft = sequence.LeftFacesLeft, rightFacesLeft = sequence.RightFacesLeft });
                 }
@@ -159,7 +218,8 @@ public class DialogueController : MonoBehaviour
         }
         onFinished = finished;
         if (sequence != null && sequence.Background != null) image = sequence.Background;
-        SetBackground(image);
+        image = pages[0].background != null ? pages[0].background : image;
+        if (!continueStage || image != null) SetBackground(image, continueStage);
         if (EventSystem.current != null)
         {
             previousSelection = EventSystem.current.currentSelectedGameObject;
@@ -169,22 +229,54 @@ public class DialogueController : MonoBehaviour
         IsPlaying = true;
         screen.gameObject.SetActive(true);
         screen.SetAsLastSibling();
-        ShowPage(true);
+        ShowPage(!continueStage, false);
         ActiveChanged?.Invoke(true);
     }
 
-    private void SetBackground(Texture2D image)
+    private void SetBackground(Texture2D image, bool blend = false)
     {
-        backdrop.texture = image;
-        backdrop.gameObject.SetActive(image != null);
-        if (image != null)
+        if (puzzlePrompt != null) image = null;
+        if (blend && image != null && backdrop.texture != null && backdrop.texture != image)
         {
-            float imageAspect = image.width / (float)image.height;
-            float screenAspect = screen.rect.width / Mathf.Max(1, screen.rect.height);
-            float width = Mathf.Min(1, screenAspect / imageAspect);
-            float height = Mathf.Min(1, imageAspect / screenAspect);
-            backdrop.uvRect = new Rect((1 - width) / 2, (1 - height) / 2, width, height);
+            backgroundFade = StartCoroutine(BlendBackground(image));
+            return;
         }
+        ApplyBackground(backdrop, image);
+    }
+
+    private void ApplyBackground(RawImage layer, Texture2D image)
+    {
+        layer.texture = image;
+        layer.gameObject.SetActive(image != null);
+        if (image == null) return;
+        float imageAspect = image.width / (float)image.height;
+        float screenAspect = screen.rect.width / Mathf.Max(1, screen.rect.height);
+        float width = Mathf.Min(1, screenAspect / imageAspect);
+        float height = Mathf.Min(1, imageAspect / screenAspect);
+        layer.uvRect = new Rect((1 - width) / 2, (1 - height) / 2, width, height);
+    }
+
+    private IEnumerator BlendBackground(Texture2D image)
+    {
+        if (incomingBackdrop == null)
+        {
+            incomingBackdrop = Instantiate(backdrop, backdrop.transform.parent);
+            incomingBackdrop.name = "Incoming Background";
+            incomingBackdrop.transform.SetSiblingIndex(backdrop.transform.GetSiblingIndex() + 1);
+            incomingBackdrop.raycastTarget = false;
+        }
+        ApplyBackground(incomingBackdrop, image);
+        Color tint = backdrop.color;
+        const float duration = .62f;
+        for (float time = 0; time < duration; time += Time.unscaledDeltaTime)
+        {
+            tint.a = backdrop.color.a * Mathf.SmoothStep(0, 1, time / duration);
+            incomingBackdrop.color = tint;
+            yield return null;
+        }
+        ApplyBackground(backdrop, image);
+        incomingBackdrop.gameObject.SetActive(false);
+        backgroundFade = null;
     }
 
     public void Advance()
@@ -197,16 +289,32 @@ public class DialogueController : MonoBehaviour
             Reveal(textElements.Length);
             return;
         }
+        if (waitingForPuzzle || Time.unscaledTime < advanceAfter) return;
+        AdvancePage();
+    }
+
+    public void ResumeAfterPuzzleMoves()
+    {
+        if (!IsPlaying || !waitingForPuzzle) return;
+        waitingForPuzzle = false;
+        AdvancePage();
+    }
+
+    private void AdvancePage()
+    {
         if (PageIndex + 1 >= pages.Count) Finish(true);
         else { PageIndex++; ShowPage(); }
     }
 
-    public void Skip() => Finish(true);
+    public void Skip()
+    {
+        if (canSkip) Finish(true);
+    }
     public void Cancel() => Finish(false);
 
     private void ReturnToMenu()
     {
-        if (!IsPlaying || ScreenTransition.IsBusy) return;
+        if (!canReturnToMenu || !IsPlaying || ScreenTransition.IsBusy) return;
         // Leaving a conversation never invokes the completion callback or advances the story.
         onFinished = null;
         PuzzleSession.StoryMode = false;
@@ -242,8 +350,9 @@ public class DialogueController : MonoBehaviour
 
     private void UpdateAdvanceControl()
     {
-        advanceButton.interactable = !IsTransitioning;
-        nextIcon.SetActive(!IsTyping && !IsTransitioning);
+        bool ready = !waitingForPuzzle && Time.unscaledTime >= advanceAfter && !IsTransitioning;
+        advanceButton.interactable = ready;
+        nextIcon.SetActive(ready && !IsTyping);
     }
 
     private void OnDisable() => Cancel();
@@ -280,10 +389,11 @@ public class DialogueController : MonoBehaviour
 #endif
     }
 
-    private void ShowPage(bool snapFocus = false)
+    private void ShowPage(bool snapFocus = false, bool changeBackground = true)
     {
         var page = pages[PageIndex];
-        if (page.background != null) SetBackground(page.background);
+        advanceAfter = 0;
+        if (changeBackground && page.background != null) SetBackground(page.background, !snapFocus);
         if (page.musicAction == DialogueMusicAction.Play && page.music != null) GameAudio.PlayMusic(page.music, this);
         else if (page.musicAction == DialogueMusicAction.Stop) GameAudio.PlayMusic(null, this);
         GameAudio.PlayDialogueEffect(page.soundEffect, page.soundEffectVolume, this);
@@ -313,6 +423,16 @@ public class DialogueController : MonoBehaviour
         IsTyping = count < textElements.Length;
         string text = pages[PageIndex].text;
         bodyText.text = IsTyping ? text.Substring(0, textElements[count]) : text;
+        if (!IsTyping)
+        {
+            var page = pages[PageIndex];
+            advanceAfter = Time.unscaledTime + page.pauseAfter;
+            if (page.guidedMoves > 0 && puzzlePrompt != null)
+            {
+                waitingForPuzzle = true;
+                puzzlePrompt(page.guidedMoves);
+            }
+        }
         UpdateAdvanceControl();
     }
 
@@ -332,6 +452,15 @@ public class DialogueController : MonoBehaviour
         }
         finishing = false;
         IsPlaying = false;
+        if (backgroundFade != null)
+        {
+            StopCoroutine(backgroundFade);
+            backgroundFade = null;
+            incomingBackdrop.gameObject.SetActive(false);
+        }
+        if (puzzlePrompt != null) leftCharacter.gameObject.SetActive(false);
+        puzzlePrompt = null;
+        waitingForPuzzle = false;
         GameAudio.StopMusic(this);
         GameAudio.StopDialogueEffects(this);
         IsTyping = false;
@@ -339,7 +468,8 @@ public class DialogueController : MonoBehaviour
         leftFocus.motion = rightFocus.motion = Motion.None;
         var callback = onFinished;
         onFinished = null;
-        screen.gameObject.SetActive(false);
+        stageHeld = invokeCallback && keepStageOnFinish;
+        if (!stageHeld) screen.gameObject.SetActive(false);
         if (EventSystem.current != null && previousSelection != null && previousSelection.activeInHierarchy)
             EventSystem.current.SetSelectedGameObject(previousSelection);
         previousSelection = null;
@@ -480,10 +610,12 @@ public class DialogueController : MonoBehaviour
                 int space = remaining.LastIndexOfAny(new[] { ' ', '\n', '\t' }, end - 1);
                 if (space > end / 2) end = space;
             }
+            bool lastPage = end == remaining.Length;
             pages.Add(new Page { speaker = source.speaker, speakerSide = source.speakerSide,
                 background = source.background,
                 musicAction = firstPage ? source.musicAction : DialogueMusicAction.Keep, music = source.music,
                 soundEffect = firstPage ? source.soundEffect : null, soundEffectVolume = source.soundEffectVolume,
+                pauseAfter = lastPage ? source.pauseAfter : 0, guidedMoves = lastPage ? source.guidedMoves : 0,
                 isThought = source.isThought,
                 leftCharacter = source.leftCharacter, rightCharacter = source.rightCharacter,
                 leftActor = source.leftActor, rightActor = source.rightActor,
@@ -511,7 +643,7 @@ public class DialogueController : MonoBehaviour
         MenuControls.Bind(panel, "Hide", HideDialogue);
         restoreButton = MenuControls.Bind(screen, "Restore Dialogue", RestoreDialogue);
         skipButton = MenuControls.Bind(panel, "Skip", Skip);
-        MenuControls.Bind(screen, "Back to Menu", ReturnToMenu);
+        backButton = MenuControls.Bind(screen, "Back to Menu", ReturnToMenu);
         uiBound = true;
     }
 }

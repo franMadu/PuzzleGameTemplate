@@ -1,0 +1,375 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd5e33e446cc4bc88bde152074d89f2a, type: 3}
+  m_Name: La despedida
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
+  background: {fileID: 2800000, guid: 2817811a870795f4ca7c20f563101f94, type: 3}
+  music: {fileID: 0}
+  preventSkipping: 1
+  characters:
+  - {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+  - {fileID: 11400000, guid: efc6751b13354184b0a802be49df9394, type: 2}
+  enterOnFirstSpeech: 0
+  initialOutfits:
+  - character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    outfit: prologo_v5
+  initialExpressions: []
+  leftCharacter: {fileID: 0}
+  rightCharacter: {fileID: 0}
+  leftCharacterFacing: 0
+  rightCharacterFacing: 0
+  lines:
+  - background: {fileID: 2800000, guid: fffc5dd967b700c48a949c831940ff70, type: 3}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: efc6751b13354184b0a802be49df9394, type: 2}
+    outfit: 
+    expression: 
+    reactions: []
+    speaker: 
+    text: "Mira, mira. Las encontr\xE9 tiradas en el metro. \xBFQu\xE9 me dices?"
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 0
+    guidedMoves: 0
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    outfit: 
+    expression: sorpresa
+    reactions: []
+    speaker: 
+    text: "\xBFQu\xE9 te digo de qu\xE9?"
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 0
+    guidedMoves: 0
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: efc6751b13354184b0a802be49df9394, type: 2}
+    outfit: 
+    expression: 
+    reactions: []
+    speaker: 
+    text: "\xBFQue qu\xE9 te parecen?"
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 0
+    guidedMoves: 0
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    outfit: 
+    expression: default
+    reactions: []
+    speaker: 
+    text: "Solo son fotos de chicas en la playa. Pensaba que me ibas a ense\xF1ar
+      algo ilegal. \xBFD\xF3nde est\xE1 el peligro?"
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 0
+    guidedMoves: 0
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: efc6751b13354184b0a802be49df9394, type: 2}
+    outfit: 
+    expression: 
+    reactions: []
+    speaker: 
+    text: "\xBFEn serio, Shouta? \xBFLas fotos no te dicen nada? \xBFNo te ponen
+      ni siquiera un poco tenso?"
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 0
+    guidedMoves: 0
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    outfit: 
+    expression: sorpresa
+    reactions: []
+    speaker: 
+    text: No te entiendo, solo son fotos.
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 0
+    guidedMoves: 0
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: efc6751b13354184b0a802be49df9394, type: 2}
+    outfit: 
+    expression: 
+    reactions: []
+    speaker: 
+    text: A veces no me creo que tengamos la misma edad.
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 0
+    guidedMoves: 0
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    outfit: 
+    expression: impaciencia
+    reactions: []
+    speaker: 
+    text: "Todav\xEDa no te he prestado la caja, \xBFsabes?"
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 0
+    guidedMoves: 0
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: efc6751b13354184b0a802be49df9394, type: 2}
+    outfit: 
+    expression: 
+    reactions: []
+    speaker: 
+    text: Vale, vale. Lo siento. Supongo que cada uno despierta a su ritmo.
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 0
+    guidedMoves: 0
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    outfit: 
+    expression: sorpresa
+    reactions: []
+    speaker: 
+    text: "\xBFQu\xE9 quieres decir? \xBFA qu\xE9 te refieres con despertar?"
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 0
+    guidedMoves: 0
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: efc6751b13354184b0a802be49df9394, type: 2}
+    outfit: 
+    expression: 
+    reactions: []
+    speaker: 
+    text: "Cont\xE1rtelo yo no tiene gracia. Tienes que darte cuenta t\xFA solo."
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 0
+    guidedMoves: 0
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    outfit: 
+    expression: impaciencia
+    reactions: []
+    speaker: 
+    text: "Tienes raz\xF3n, a veces no me creo que tengamos la misma edad."
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 0
+    guidedMoves: 0
+  - background: {fileID: 2800000, guid: 2817811a870795f4ca7c20f563101f94, type: 3}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: efc6751b13354184b0a802be49df9394, type: 2}
+    outfit: 
+    expression: 
+    reactions: []
+    speaker: 
+    text: "Y oye, \xBFes cierto que te marchas?"
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 0
+    guidedMoves: 0
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    outfit: 
+    expression: default
+    reactions: []
+    speaker: 
+    text: "S\xED, en un par de d\xEDas. Solo ser\xE1n dos semanas, estar\xE9 aqu\xED
+      el resto del verano."
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 0
+    guidedMoves: 0
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: efc6751b13354184b0a802be49df9394, type: 2}
+    outfit: 
+    expression: 
+    reactions: []
+    speaker: 
+    text: Bueno, avisa cuando vuelvas y ya quedaremos.
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 0
+    guidedMoves: 0
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    outfit: 
+    expression: sonrisa
+    reactions: []
+    speaker: 
+    text: Claro, te mando un mensaje cuando vuelva.
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 0
+    guidedMoves: 0
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: efc6751b13354184b0a802be49df9394, type: 2}
+    outfit: 
+    expression: 
+    reactions: []
+    speaker: 
+    text: Se hace tarde, como no vuelva a casa pronto mi madre se va a enfadar.
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 0
+    guidedMoves: 0
+  - background: {fileID: 0}
+    musicAction: 0
+    music: {fileID: 0}
+    soundEffect: {fileID: 0}
+    soundEffectVolume: 1
+    character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    outfit: 
+    expression: sonrisa
+    reactions: []
+    speaker: 
+    text: Vale, nos vemos a la vuelta.
+    isThought: 0
+    speakerSide: 0
+    leftCharacter: {fileID: 0}
+    rightCharacter: {fileID: 0}
+    hideLeftCharacter: 0
+    hideRightCharacter: 0
+    pauseAfter: 0
+    guidedMoves: 0

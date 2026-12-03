@@ -42,6 +42,9 @@ public class PuzzleChapter
     [InspectorName("Imagen · Bonus")]
     [Tooltip("Recompensa de galería al completar las tres dificultades de este puzzle.")]
     public Texture2D bonusImage;
+    [InspectorName("Fondo del puzle")]
+    [Tooltip("Paisaje que se muestra detrás del tablero en las tres dificultades. Si se deja vacío, se usa el fondo predeterminado.")]
+    public Texture2D backdrop;
     public Texture2D ImageForDifficulty(int value) => value == 1 ? normalImage : value == 2 ? hardImage : image;
     public Texture2D ImageForGallery(int value) => value == 3 ? bonusImage : ImageForDifficulty(value);
     [Tooltip("Dificultad de este puzzle en el modo historia. Al repetirlo, el jugador puede elegir otra.")]

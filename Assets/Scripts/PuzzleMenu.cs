@@ -39,7 +39,11 @@ public class PuzzleMenu : MonoBehaviour
         selected = Mathf.Clamp(PuzzleSession.Chapter, 0, Unlocked - 1);
         var page = PuzzleSession.MenuPage;
         PuzzleSession.MenuPage = PuzzleMenuPage.Main;
-        if (page == PuzzleMenuPage.Main)
+        if (StoryProgress.RequiresIntro(catalog))
+        {
+            ShowTitle();
+        }
+        else if (page == PuzzleMenuPage.Main)
         {
             if (PuzzleSession.TitleDismissed) ShowMain();
             else ShowTitle();
@@ -117,6 +121,11 @@ public class PuzzleMenu : MonoBehaviour
 
     public void ShowMain()
     {
+        if (StoryProgress.RequiresIntro(catalog))
+        {
+            StartAdventure(false);
+            return;
+        }
         PuzzleSession.TitleDismissed = true;
         var content = Open(mainScreen);
         var texture = GamePreferences.MenuBackground(catalog);

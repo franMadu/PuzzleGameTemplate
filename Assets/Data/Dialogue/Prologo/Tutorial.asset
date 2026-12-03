@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd5e33e446cc4bc88bde152074d89f2a, type: 3}
+  m_Name: Tutorial
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSequence
+  background: {fileID: 2800000, guid: 2817811a870795f4ca7c20f563101f94, type: 3}
+  preventSkipping: 1
+  characters:
+  - {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+  - {fileID: 11400000, guid: efc6751b13354184b0a802be49df9394, type: 2}
+  initialOutfits:
+  - character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    outfit: prologo_v5
+  lines:
+  - character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    text: "Si pulsas una pieza, se desplaza hacia el hueco libre. Vamos, pruébalo."
+    expression: default
+    guidedMoves: 1
+  - character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    text: "Bien, eso es lo básico. Ahora atento, la caja se abre resolviendo el rompecabezas. Este es de los fáciles si sabes cómo hacerlo."
+    expression: sonrisa
+  - character: {fileID: 11400000, guid: efc6751b13354184b0a802be49df9394, type: 2}
+    text: "¿Y cómo se hace?"
+  - character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    text: "Primero tienes que completar la fila superior. Inténtalo."
+    expression: default
+    guidedMoves: 3
+  - character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    text: "¿Ves? Ya lo tienes, ahora tienes que intentar completar la columna de la izquierda. Procura no mover la fila que ya tienes hecha."
+    expression: sonrisa
+    guidedMoves: 3
+  - character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    text: "Ya casi está, ahora solo debes colocar las piezas que faltan. El último paso es el más fácil."
+    expression: default
+    guidedMoves: 2
+  - character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    text: "Abierta."
+    expression: sonrisa
+    pauseAfter: 0.32
+    soundEffect: {fileID: 8300000, guid: 8821025c29dd437b9f4d15606811d274, type: 3}
+    soundEffectVolume: 0.8
+  - character: {fileID: 11400000, guid: efc6751b13354184b0a802be49df9394, type: 2}
+    text: "Oye, Shouta… ¿Y esa imagen? Esa es…"
+  - character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    text: "El rompecabezas original era muy cutre, así que puse esa imagen de Sonya que encontré por internet."
+    expression: sonrisa
+  - character: {fileID: 11400000, guid: efc6751b13354184b0a802be49df9394, type: 2}
+    text: "Seguro que te pones muy feliz cada vez que la ves."
+  - character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+    text: "Claro, es mi personaje principal, ya lo sabes."
+    expression: sonrisa
+  - character: {fileID: 11400000, guid: efc6751b13354184b0a802be49df9394, type: 2}
+    text: "No… no me refería a eso."
+    reactions:
+    - character: {fileID: 11400000, guid: 1665d2ed1296b4d4598f2f6b08458726, type: 2}
+      expression: sorpresa

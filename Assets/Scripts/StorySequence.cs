@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum StoryStepKind { Conversation, Puzzle }
+public enum StoryStepKind { Conversation, Puzzle, Tutorial }
 
 [Serializable]
 public class StorySubchapter
@@ -31,10 +31,16 @@ public class StoryStep
     public string id;
     public string title;
     public StoryStepKind kind;
+    [InspectorName("Tramo inicial obligatorio")] public bool requiredIntro;
+    [InspectorName("Fecha de la escena")]
+    [Tooltip("Déjala vacía si la escena continúa en la fecha y hora anteriores.")]
+    public string sceneDate;
+    [InspectorName("Hora de la escena"), Range(0, 23)] public int sceneHour;
     [TextArea(2, 4)] public string journalSummary;
     public DialogueSequence conversation;
     [Tooltip("Índice de la imagen dentro del catálogo, empezando por cero.")]
     [Min(0)] public int puzzleIndex;
+    public Texture2D tutorialImage;
 }
 
 [CreateAssetMenu(menuName = "One Hand Puzzle/Story Sequence")]
@@ -45,6 +51,16 @@ public class StorySequence : ScriptableObject
     public StoryChapter[] Chapters => chapters ?? Array.Empty<StoryChapter>();
     public int Count => steps?.Length ?? 0;
     public StoryStep this[int index] => steps[index];
+
+    public StoryStep MomentAt(int index)
+    {
+        for (int i = Mathf.Min(index, Count - 1); i >= 0; i--)
+            if (!string.IsNullOrWhiteSpace(steps[i]?.sceneDate)) return steps[i];
+        return null;
+    }
+
+    internal static bool SameMoment(StoryStep first, StoryStep second) =>
+        first != null && second != null && first.sceneDate == second.sceneDate && first.sceneHour == second.sceneHour;
 
     public int IndexOf(string id)
     {
@@ -68,7 +84,9 @@ public class StorySequence : ScriptableObject
             else if (step.kind == StoryStepKind.Puzzle && (step.puzzleIndex < 0 || step.puzzleIndex >= catalog.Count
                          || catalog[step.puzzleIndex].ImageForDifficulty(catalog[step.puzzleIndex].StoryDifficulty) == null))
                 error = $"La imagen del paso {step.id} no existe en el catálogo.";
-            else if (step.kind != StoryStepKind.Conversation && step.kind != StoryStepKind.Puzzle)
+            else if (step.kind == StoryStepKind.Tutorial && !PuzzleTutorial.Validate(step))
+                error = $"El tutorial {step.id} necesita una imagen, una conversación y una guía de movimientos válida.";
+            else if (step.kind != StoryStepKind.Conversation && step.kind != StoryStepKind.Puzzle && step.kind != StoryStepKind.Tutorial)
                 error = $"El tipo del paso {step.id} no es válido.";
         }
         var covered = new HashSet<int>();

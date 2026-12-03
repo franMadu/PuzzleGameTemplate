@@ -33,8 +33,8 @@ public static class CanvasValidation
                     {
                         string[] fields = component is PuzzleMenu ? new[] { "catalog", "titleScreen", "mainScreen", "galleryScreen", "imageScreen", "selectionScreen", "settingsScreen", "chaptersScreen", "subchaptersScreen", "difficultyScreen", "shopScreen", "challengesScreen" }
                             : component is DialogueController ? new[] { "screen" }
-                            : component is PuzzleSceneController ? new[] { "victoryScreen", "completionContinue", "gameLayout", "gameTitle", "catalog", "puzzle", "dialogue" }
-                            : component is Puzzle ? new[] { "completedImage", "completionFlash", "board", "status" }
+                            : component is PuzzleSceneController ? new[] { "victoryScreen", "completionContinue", "gameLayout", "gameTitle", "gameplayBackdrop", "catalog", "puzzle", "dialogue" }
+                            : component is Puzzle ? new[] { "completedImage", "board", "status" }
                             : component is StorySceneController ? new[] { "endingScreen", "errorScreen", "catalog", "dialogue" } : Array.Empty<string>();
                         foreach (string field in fields)
                             Require(Field<UnityEngine.Object>(component, field) != null, name + ": missing " + component.GetType().Name + "." + field);

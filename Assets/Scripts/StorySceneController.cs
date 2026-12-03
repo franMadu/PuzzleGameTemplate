@@ -33,18 +33,23 @@ public class StorySceneController : MonoBehaviour
         PuzzleSession.StoryMode = true;
         while (!StoryProgress.Completed(catalog))
         {
-            var step = catalog.Story[StoryProgress.CurrentIndex(catalog)];
+            while (!ScreenTransition.AcceptsSceneChanges) yield return null;
+            int index = StoryProgress.CurrentIndex(catalog);
+            var step = catalog.Story[index];
+            var moment = catalog.Story.MomentAt(index);
+            if (step.kind == StoryStepKind.Tutorial)
+            {
+                ScreenTransition.LoadStoryScene(PuzzleSession.GameScenes[0], moment, dialogue.StageBackground);
+                yield break;
+            }
             if (step.kind == StoryStepKind.Puzzle)
             {
                 PuzzleSession.Chapter = step.puzzleIndex;
                 PuzzleSession.Difficulty = catalog[step.puzzleIndex].StoryDifficulty;
-                ScreenTransition.LoadScene(PuzzleSession.GameScenes[PuzzleSession.Difficulty]);
+                ScreenTransition.LoadStoryScene(PuzzleSession.GameScenes[PuzzleSession.Difficulty], moment, dialogue.StageBackground);
                 yield break;
             }
-            bool finished = false;
-            dialogue.PlaySmooth(step.conversation, null, () => finished = true);
-            // A frame between conversations also prevents a single input from skipping two steps.
-            while (!finished) yield return null;
+            yield return PlayScene(index, catalog.Story.Count - 1);
             StoryProgress.Advance(catalog, step.id);
             yield return null;
         }
@@ -59,22 +64,48 @@ public class StorySceneController : MonoBehaviour
     {
         while (PuzzleSession.ReplayIndex <= PuzzleSession.ReplayEnd && PuzzleSession.ReplayIndex < catalog.Story.Count)
         {
-            var step = catalog.Story[PuzzleSession.ReplayIndex];
+            while (!ScreenTransition.AcceptsSceneChanges) yield return null;
+            int index = PuzzleSession.ReplayIndex;
+            var step = catalog.Story[index];
+            var moment = catalog.Story.MomentAt(index);
+            if (step.kind == StoryStepKind.Tutorial)
+            {
+                ScreenTransition.LoadStoryScene(PuzzleSession.GameScenes[0], moment, dialogue.StageBackground);
+                yield break;
+            }
             if (step.kind == StoryStepKind.Puzzle)
             {
                 PuzzleSession.Chapter = step.puzzleIndex;
-                ScreenTransition.LoadScene(PuzzleSession.GameScenes[PuzzleSession.Difficulty]);
+                ScreenTransition.LoadStoryScene(PuzzleSession.GameScenes[PuzzleSession.Difficulty], moment, dialogue.StageBackground);
                 yield break;
             }
-            bool finished = false;
-            dialogue.PlaySmooth(step.conversation, null, () => finished = true);
-            while (!finished) yield return null;
+            yield return PlayScene(index, Mathf.Min(PuzzleSession.ReplayEnd, catalog.Story.Count - 1));
             PuzzleSession.ReplayIndex++;
             yield return null;
         }
         PuzzleSession.EndReplay();
         PuzzleSession.MenuPage = PuzzleMenuPage.Library;
         ScreenTransition.LoadScene(PuzzleSession.MenuScene);
+    }
+
+    private IEnumerator PlayScene(int index, int lastIndex)
+    {
+        var story = catalog.Story;
+        var moment = story.MomentAt(index);
+        bool hasNext = index < lastIndex;
+        bool keepStage = hasNext && StorySequence.SameMoment(moment, story.MomentAt(index + 1));
+        bool fadeOnFinish = hasNext && !keepStage;
+        bool finished = false;
+        void Begin()
+        {
+            ScreenTransition.QueueSceneClock(moment);
+            var step = story[index];
+            dialogue.PlayStoryConversation(step.conversation, () => finished = true, keepStage, fadeOnFinish,
+                !step.requiredIntro);
+        }
+        if (ScreenTransition.HasNewStoryMoment(moment)) ScreenTransition.Change(Begin);
+        else Begin();
+        while (!finished) yield return null;
     }
 
     private void ShowError(string error)

@@ -27,6 +27,12 @@ public static class StoryProgress
         return Mathf.Max(0, index);
     }
 
+    public static bool RequiresIntro(PuzzleCatalog catalog)
+    {
+        int index = CurrentIndex(catalog);
+        return catalog.Story != null && index < catalog.Story.Count && catalog.Story[index].requiredIntro;
+    }
+
     public static int PreviewPuzzle(PuzzleCatalog catalog)
     {
         if (catalog.Story == null) return 0;
