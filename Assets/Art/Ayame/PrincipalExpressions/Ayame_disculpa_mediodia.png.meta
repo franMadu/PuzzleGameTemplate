@@ -113,10 +113,10 @@ TextureImporter:
       name: Ayame_disculpa_mediodia_0
       rect:
         serializedVersion: 2
-        x: 143
+        x: 0
         y: 0
-        width: 770
-        height: 1460
+        width: 887
+        height: 1774
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}

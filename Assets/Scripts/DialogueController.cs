@@ -5,6 +5,7 @@ using System.Globalization;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using OneHandPuzzle.Prototypes.NewPuzzle;
 using static PuzzleUI;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
@@ -44,6 +45,8 @@ public class DialogueController : MonoBehaviour
         public DialogueCharacter rightActor;
         public bool leftFacesLeft;
         public bool rightFacesLeft;
+        public CharacterInteractionProfile leftInteraction;
+        public CharacterInteractionProfile rightInteraction;
         public float pauseAfter;
         public int guidedMoves;
     }
@@ -69,6 +72,9 @@ public class DialogueController : MonoBehaviour
         public float targetScale;
         public bool mirrored;
         public bool pendingMirror;
+        public CharacterInteractionProfile pendingInteraction;
+        public CharacterInteractionProfile interaction;
+        public PrototypeCharacterJiggle jiggle;
     }
 
     private readonly List<Page> pages = new List<Page>();
@@ -187,7 +193,9 @@ public class DialogueController : MonoBehaviour
                         leftCharacter = stage.Line.hideLeftCharacter ? null : stage.Line.leftCharacter != null ? stage.Line.leftCharacter : stage.LeftAppearance.Portrait,
                         rightCharacter = stage.Line.hideRightCharacter ? null : stage.Line.rightCharacter != null ? stage.Line.rightCharacter : stage.RightAppearance.Portrait,
                         leftFacesLeft = stage.LeftAppearance.FacesLeft,
-                        rightFacesLeft = stage.RightAppearance.FacesLeft
+                        rightFacesLeft = stage.RightAppearance.FacesLeft,
+                        leftInteraction = stage.Line.leftCharacter == null ? stage.LeftAppearance.Interaction : null,
+                        rightInteraction = stage.Line.rightCharacter == null ? stage.RightAppearance.Interaction : null
                     });
             }
             else
@@ -401,6 +409,8 @@ public class DialogueController : MonoBehaviour
         if (style != null) style.Apply(page.isThought);
         speakerText.text = page.speaker;
         speakerTab.gameObject.SetActive(!string.IsNullOrWhiteSpace(page.speaker));
+        leftFocus.pendingInteraction = page.leftCharacter != null ? page.leftInteraction : null;
+        rightFocus.pendingInteraction = page.rightCharacter != null ? page.rightInteraction : null;
         SetCharacter(leftCharacter, page.leftCharacter, page.leftActor, page.leftFacesLeft,
             page.speakerSide == DialogueSpeakerSide.Left, false, leftFocus, snapFocus);
         SetCharacter(rightCharacter, page.rightCharacter, page.rightActor, page.rightFacesLeft,
@@ -531,6 +541,16 @@ public class DialogueController : MonoBehaviour
         }
         focus.actor = focus.pendingActor;
         focus.mirrored = focus.pendingMirror;
+        if (focus.pendingInteraction != focus.interaction)
+        {
+            focus.interaction = focus.pendingInteraction;
+            if (focus.interaction != null)
+            {
+                if (focus.jiggle == null) focus.jiggle = image.gameObject.AddComponent<PrototypeCharacterJiggle>();
+                focus.interaction.ApplyMotion(focus.jiggle);
+            }
+            if (focus.jiggle != null) focus.jiggle.enabled = focus.interaction != null;
+        }
         image.gameObject.SetActive(focus.pendingSprite != null);
     }
 
@@ -620,6 +640,7 @@ public class DialogueController : MonoBehaviour
                 leftCharacter = source.leftCharacter, rightCharacter = source.rightCharacter,
                 leftActor = source.leftActor, rightActor = source.rightActor,
                 leftFacesLeft = source.leftFacesLeft, rightFacesLeft = source.rightFacesLeft,
+                leftInteraction = source.leftInteraction, rightInteraction = source.rightInteraction,
                 text = remaining.Substring(0, end).TrimEnd() });
             remaining = remaining.Substring(end).TrimStart();
             firstPage = false;

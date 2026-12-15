@@ -150,8 +150,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: OneHandPuzzle.CharacterInteraction::OneHandPuzzle.Prototypes.NewPuzzle.PrototypeCharacterJiggle
   meshColumns: 40
   meshRows: 64
-  faceCenter: {x: 0.510008, y: 0.735}
-  faceRadius: {x: 0.09653509, y: 0.09}
+  faceCenter: {x: 0.51, y: 0.805}
+  faceRadius: {x: 0.15, y: 0.087}
   idleSway: 1
   swayPeriod: 4.8
   hipSway: 0.012
@@ -160,88 +160,88 @@ MonoBehaviour:
   breathingLift: 0.0015
   regions:
   - name: Hair - crown
-    center: {x: 0.47886765, y: 0.9}
-    radius: {x: 0.14947368, y: 0.11}
+    center: {x: 0.5, y: 0.925}
+    radius: {x: 0.225, y: 0.083}
     direction: {x: 0.622807, y: 0.15}
     frequency: 3.4
     damping: 0.27
     impulse: 0.45
     maxDisplacement: 0.0063352827
   - name: Hair - left strands
-    center: {x: 0.36676237, y: 0.715}
-    radius: {x: 0.07162281, y: 0.15}
+    center: {x: 0.303, y: 0.738}
+    radius: {x: 0.095, y: 0.125}
     direction: {x: 0.622807, y: -0.2}
     frequency: 2.6
     damping: 0.25
     impulse: 0.65
     maxDisplacement: 0.011545724
   - name: Hair - right strands
-    center: {x: 0.600315, y: 0.69}
-    radius: {x: 0.056052636, y: 0.135}
+    center: {x: 0.719, y: 0.726}
+    radius: {x: 0.094, y: 0.125}
     direction: {x: -0.622807, y: 0.2}
     frequency: 2.9
     damping: 0.28
     impulse: 0.6
     maxDisplacement: 0.010262867
   - name: Chest
-    center: {x: 0.5660606, y: 0.47}
-    radius: {x: 0.18684211, y: 0.14}
+    center: {x: 0.394, y: 0.503}
+    radius: {x: 0.271, y: 0.141}
     direction: {x: 0.049824562, y: 1}
     frequency: 3.3
     damping: 0.24
     impulse: 1.05
     maxDisplacement: 0.03193766
   - name: Towel - lower hem
-    center: {x: 0.5349203, y: 0.22}
-    radius: {x: 0.19307017, y: 0.16}
+    center: {x: 0.47, y: 0.113}
+    radius: {x: 0.335, y: 0.106}
     direction: {x: 0.40482455, y: 0.7}
     frequency: 2.1
     damping: 0.38
     impulse: 0.45
     maxDisplacement: 0.01185118
   - name: Shoulder - left
-    center: {x: 0.35119218, y: 0.6}
-    radius: {x: 0.07473684, y: 0.085}
+    center: {x: 0.275, y: 0.657}
+    radius: {x: 0.081, y: 0.064}
     direction: {x: -0.18684211, y: 1}
     frequency: 3.2
     damping: 0.42
     impulse: 0.4
     maxDisplacement: 0.008769615
   - name: Shoulder - right
-    center: {x: 0.60654306, y: 0.595}
-    radius: {x: 0.056052636, y: 0.07}
+    center: {x: 0.77, y: 0.665}
+    radius: {x: 0.089, y: 0.073}
     direction: {x: 0.18684211, y: 1}
     frequency: 3.4
     damping: 0.4
     impulse: 0.4
     maxDisplacement: 0.007795214
   - name: Thigh - left
-    center: {x: 0.44772726, y: 0.065}
-    radius: {x: 0.11833333, y: 0.095}
+    center: {x: 0.286, y: 0.055}
+    radius: {x: 0.157, y: 0.088}
     direction: {x: 0.21798246, y: 1}
     frequency: 2.8
     damping: 0.4
     impulse: 0.6
     maxDisplacement: 0.011592269
   - name: Thigh - right
-    center: {x: 0.66570973, y: 0.055}
-    radius: {x: 0.09342106, y: 0.09}
+    center: {x: 0.689, y: 0.054}
+    radius: {x: 0.142, y: 0.088}
     direction: {x: -0.15570176, y: 1}
     frequency: 3
     damping: 0.38
     impulse: 0.6
     maxDisplacement: 0.011781981
   - name: Glute - left contour
-    center: {x: 0.36676237, y: 0.155}
-    radius: {x: 0.09342106, y: 0.115}
+    center: {x: 0.24, y: 0.147}
+    radius: {x: 0.138, y: 0.108}
     direction: {x: 0.49824563, y: 0.6}
     frequency: 2.7
     damping: 0.35
     impulse: 0.6
     maxDisplacement: 0.010918643
   - name: Glute - right contour
-    center: {x: 0.69062203, y: 0.145}
-    radius: {x: 0.07473684, y: 0.105}
+    center: {x: 0.747, y: 0.158}
+    radius: {x: 0.147, y: 0.11}
     direction: {x: -0.49824563, y: 0.6}
     frequency: 2.9
     damping: 0.36
@@ -256,7 +256,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5328722989366012626}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 65c7c76129f43f841aa06984b6c6ccbb, type: 3}
+  m_Script: {fileID: 11500000, guid: 32250f8ce218f6f48a3c5062df355474, type: 3}
   m_Name: 
   m_EditorClassIdentifier: OneHandPuzzle.CharacterInteraction::OneHandPuzzle.Prototypes.NewPuzzle.CharacterInteractionPortrait
   profile: {fileID: 11400000, guid: e8aed4981366f274aaeac24203c992b7, type: 2}
@@ -332,16 +332,16 @@ MonoBehaviour:
   openMouthTexture: {fileID: 2800000, guid: 53468e0aa64c4eec92d112e197d717cf, type: 3}
   sourcePixels:
     serializedVersion: 2
-    x: 585
-    y: 824
-    width: 100
-    height: 100
+    x: 405
+    y: 1314
+    width: 91
+    height: 72
   targetRegion:
     serializedVersion: 2
-    x: 0.47288674
-    y: 0.65311
-    width: 0.079744816
-    height: 0.079744816
-  maskCenter: {x: 0.47, y: 0.55}
-  maskRadius: {x: 0.38, y: 0.35}
-  maskFeather: 0.2
+    x: 0.455703
+    y: 0.740707
+    width: 0.102593
+    height: 0.040586
+  maskCenter: {x: 0.5, y: 0.5}
+  maskRadius: {x: 0.49, y: 0.49}
+  maskFeather: 0.24

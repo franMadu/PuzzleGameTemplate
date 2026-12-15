@@ -68,6 +68,16 @@ MonoBehaviour:
       portrait: {fileID: 21300000, guid: d32b3103fa8c361449c2388ee2738d17, type: 3}
     - id: sorpresa
       portrait: {fileID: 21300000, guid: 0e975a337e91de7449a7c6ed6e29048f, type: 3}
+    - id: protesta_avergonzada
+      portrait: {fileID: 21300000, guid: 73c8ce2783a04f65b4cf295173e30b72, type: 3}
+    - id: desconcierto
+      portrait: {fileID: 21300000, guid: 4b929a79f89e4619b882504f34576df1, type: 3}
+    - id: sonrisa_abierta
+      portrait: {fileID: 21300000, guid: 3c8a31f1a91c49b2a254e9b60ce88823, type: 3}
+    - id: sonrojo_intenso
+      portrait: {fileID: 21300000, guid: 97d8f7e5ca374c4281be76a8fc22246e, type: 3}
+    - id: pensativo
+      portrait: {fileID: 21300000, guid: a32a9500cf424a18afb2d0d076ae103a, type: 3}
   expressions:
   - id: seria
     portrait: {fileID: 359066512, guid: ccfdfa878b4347cea4fa8825fa1bdddf, type: 3}

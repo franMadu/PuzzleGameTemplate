@@ -17,8 +17,10 @@ namespace OneHandPuzzle.Prototypes.NewPuzzle
 
         public void Apply(PrototypeCharacterJiggle jiggle, PrototypeTalkingMouthGraphic mouth)
         {
-            jiggle.Configure(regions, faceCenter, faceRadius);
+            ApplyMotion(jiggle);
             mouth.Configure(openMouthTexture, sourcePixels, targetRegion, maskCenter, maskRadius, maskFeather);
         }
+
+        public void ApplyMotion(PrototypeCharacterJiggle jiggle) => jiggle.Configure(regions, faceCenter, faceRadius);
     }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using OneHandPuzzle.Prototypes.NewPuzzle;
 
 public enum DialogueFacing { Right, Left }
 
@@ -22,14 +23,16 @@ public class DialogueOutfit
     [Tooltip("Dirección hacia la que mira el dibujo original de este outfit.")]
     public DialogueFacing facing;
     public DialogueExpression[] expressions;
+    public CharacterInteractionProfile interaction;
 }
 
 public readonly struct DialogueAppearance
 {
     public Sprite Portrait { get; }
     public bool FacesLeft { get; }
-    public DialogueAppearance(Sprite portrait, bool facesLeft)
-    { Portrait = portrait; FacesLeft = facesLeft; }
+    public CharacterInteractionProfile Interaction { get; }
+    public DialogueAppearance(Sprite portrait, bool facesLeft, CharacterInteractionProfile interaction = null)
+    { Portrait = portrait; FacesLeft = facesLeft; Interaction = interaction; }
 }
 
 // The Inspector displays the available IDs from the adjacent Character field.
@@ -52,6 +55,7 @@ public class DialogueCharacter : ScriptableObject
     [SerializeField] private Sprite portrait;
     [Tooltip("Dirección hacia la que mira el dibujo original, antes de reflejarlo.")]
     [SerializeField] private DialogueFacing facing;
+    [SerializeField] private CharacterInteractionProfile interaction;
     [Tooltip("Variantes de vestuario del mismo personaje. Portrait y Facing siguen siendo su apariencia predeterminada.")]
     [SerializeField] private DialogueOutfit[] outfits;
     [Tooltip("Expresiones con el vestuario predeterminado. Cada outfit tiene su propia lista de expresiones.")]
@@ -100,7 +104,7 @@ public class DialogueCharacter : ScriptableObject
             if (expression != null && string.Equals(expression.id, expressionId, StringComparison.OrdinalIgnoreCase))
             {
                 if (expression.portrait == null) return false;
-                appearance = new DialogueAppearance(expression.portrait, appearance.FacesLeft);
+                appearance = new DialogueAppearance(expression.portrait, appearance.FacesLeft, appearance.Interaction);
                 return true;
             }
         // A missing expression uses the current outfit's neutral portrait, never a different outfit.
@@ -109,13 +113,13 @@ public class DialogueCharacter : ScriptableObject
 
     public bool TryGetAppearance(string outfitId, out DialogueAppearance appearance)
     {
-        appearance = new DialogueAppearance(portrait, FacesLeft);
+        appearance = new DialogueAppearance(portrait, FacesLeft, interaction);
         if (string.IsNullOrWhiteSpace(outfitId) || string.Equals(outfitId, DefaultOutfitId, StringComparison.OrdinalIgnoreCase)) return true;
         foreach (var outfit in Outfits)
             if (outfit != null && string.Equals(outfit.id, outfitId, StringComparison.OrdinalIgnoreCase))
             {
                 if (outfit.portrait == null) return false;
-                appearance = new DialogueAppearance(outfit.portrait, outfit.facing == DialogueFacing.Left);
+                appearance = new DialogueAppearance(outfit.portrait, outfit.facing == DialogueFacing.Left, outfit.interaction);
                 return true;
             }
         return false;

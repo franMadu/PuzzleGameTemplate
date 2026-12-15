@@ -14,23 +14,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueCharacter
   displayName: Ayame
   portrait: {fileID: -1067827879, guid: 7d67e7b55078411b8a0d9d9d05b512aa, type: 3}
-  facing: 0
+  facing: 1
+  interaction: {fileID: 11400000, guid: bce02b4979e95484da4c5a70323341c9, type: 2}
   outfits:
   - id: toalla
     portrait: {fileID: -1067827879, guid: ee0c881265034e93b1b0683a6b790269, type: 3}
-    facing: 0
+    facing: 1
+    interaction: {fileID: 11400000, guid: e8aed4981366f274aaeac24203c992b7, type: 2}
     expressions: []
   - id: banador
     portrait: {fileID: -1067827879, guid: 9d5b1df97dac4db78c5bf25073ba9445, type: 3}
-    facing: 0
+    facing: 1
+    interaction: {fileID: 11400000, guid: 9fa6afd1b27853f43a31d861fea8228d, type: 2}
     expressions: []
   - id: bikini_rosa
     portrait: {fileID: -1067827879, guid: 5e53b5fb830843a79fa2fbb729dfd446, type: 3}
-    facing: 0
+    facing: 1
+    interaction: {fileID: 11400000, guid: 6b31e49c2b8843e9a110b633e8ae1709, type: 2}
     expressions: []
   - id: maid
     portrait: {fileID: 21300000, guid: 7b9905f193ae7d44c923eee8adf1fbfb, type: 3}
-    facing: 0
+    facing: 1
+    interaction: {fileID: 11400000, guid: 796540780c336474aa839612ba065b31, type: 2}
     expressions: []
   expressions:
   - id: seria

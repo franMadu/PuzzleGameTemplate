@@ -1,0 +1,32 @@
+{
+  "tool": "ImageGen",
+  "base": "Assets/Art/Shouta/IndoorExpressions/Shouta_default_mediodia.png",
+  "reference": "Imagen adjunta de cinco viñetas, de izquierda a derecha",
+  "previews": [
+    {
+      "file": "01_protesta_avergonzada.png",
+      "expression": "Protesta avergonzada",
+      "prompt": "Create one precise expression edit on image 1, the existing transparent 2D game sprite of Shouta. Use only the gesture in the indicated thumbnail of image 2 as expression reference. First thumbnail, showing embarrassment while objecting. Use a medium open rounded 'eh!' mouth as he starts to protest, slightly lowered upper eyelids with the irises still fully recognizable, eyebrows pulled in just a little, stronger pink cheek hatching and one small sweat drop. Read awkward and flustered with an assertive edge, far less startled than the fourth panel. Preserve Shouta's original face shape, age presentation, dark violet-gray eyes, exact hairstyle and hair silhouette, skin color, identity, daylight anime rendering, standing pose, arms behind him, white tank top and dark navy shorts, body shape, crop, figure placement and transparent canvas. Modify only the eyes, brows, cheeks and mouth. Match the first image closely and return one transparent sprite with no text, panel or background."
+    },
+    {
+      "file": "02_desconcierto.png",
+      "expression": "Desconcierto",
+      "prompt": "Create one precise expression edit on image 1, the existing transparent 2D game sprite of Shouta. Use only the gesture in the indicated thumbnail of image 2 as expression reference. Second thumbnail, mild bewilderment, an uncertain 'huh?'. Keep the eyes open and focused on the interlocutor, with one brow slightly raised and the other neutral. Make a very small irregular oblong open mouth, with neither corner smiling. Keep the usual light pink hatching on both cheeks and one subtle sweat drop. Curious and unsure, with only a mild reaction. Preserve Shouta's original face shape, age presentation, dark violet-gray eyes, exact hairstyle and hair silhouette, skin color, identity, daylight anime rendering, standing pose, arms behind him, white tank top and dark navy shorts, body shape, crop, figure placement and transparent canvas. Modify only the eyes, brows, cheeks and mouth. Match the first image closely and return one transparent sprite with no text, panel or background."
+    },
+    {
+      "file": "03_sonrisa_alegre.png",
+      "expression": "Sonrisa alegre",
+      "prompt": "Create one precise expression edit on image 1, the existing transparent 2D game sprite of Shouta. Use only the gesture in the indicated thumbnail of image 2 as expression reference. Third thumbnail, spontaneous cheerful smile. Rounded attentive eyes, soft eyebrows and a clearly upturned open smiling mouth, with the upper lip only very slightly lifted. The cheeks lift and keep the usual pink hatch marks. Omit the sweat drop. Bright and friendly without closing the eyes or turning the face sideways. Preserve Shouta's original face shape, age presentation, dark violet-gray eyes, exact hairstyle and hair silhouette, skin color, identity, daylight anime rendering, standing pose, arms behind him, white tank top and dark navy shorts, body shape, crop, figure placement and transparent canvas. Modify only the eyes, brows, cheeks and mouth. Match the first image closely and return one transparent sprite with no text, panel or background."
+    },
+    {
+      "file": "04_verguenza_extrema.png",
+      "expression": "Sobresalto de vergüenza",
+      "prompt": "Create one precise expression edit on image 1, the existing transparent 2D game sprite of Shouta. Use only the gesture in the indicated thumbnail of image 2 as expression reference. Fourth thumbnail, intense mortified surprise. Very wide round eyes with recognizable dark violet-gray irises and smaller pupils; do not make the eyes featureless. Raised eyebrows, broad pink diagonal blush hatching across both cheeks and the nose, and a wide rounded uneven open gasp with one small sweat drop. Distinct from the first sprite, this is a sudden, speechless reaction. Preserve Shouta's original face shape, age presentation, dark violet-gray eyes, exact hairstyle and hair silhouette, skin color, identity, daylight anime rendering, standing pose, arms behind him, white tank top and dark navy shorts, body shape, crop, figure placement and transparent canvas. Modify only the eyes, brows, cheeks and mouth. Match the first image closely and return one transparent sprite with no text, panel or background."
+    },
+    {
+      "file": "05_escepticismo.png",
+      "expression": "Escepticismo",
+      "prompt": "Create one precise expression edit on image 1, the existing transparent 2D game sprite of Shouta. Use only the gesture in the indicated thumbnail of image 2 as expression reference. Fifth thumbnail, skeptical, considering what he just heard. Use lowered upper lids, a tiny slightly asymmetric closed mouth, one slightly raised brow and an upward glance to the side. Preserve his usual subtle pink cheek hatching. Keep both of Shouta's arms and hands in the original pose; translate only the gaze and facial expression, with no hand near his chin. Preserve Shouta's original face shape, age presentation, dark violet-gray eyes, exact hairstyle and hair silhouette, skin color, identity, daylight anime rendering, standing pose, arms behind him, white tank top and dark navy shorts, body shape, crop, figure placement and transparent canvas. Modify only the eyes, brows, cheeks and mouth. Match the first image closely and return one transparent sprite with no text, panel or background."
+    }
+  ]
+}
